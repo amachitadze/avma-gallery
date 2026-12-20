@@ -1,0 +1,35 @@
+{
+  "name": "avmadrive",
+  "productName": "AvmaDrive",
+  "version": "1.0.0",
+  "description": "AvmaDrive - ლოკალური ფოტო/ვიდეო გალერეის მენეჯერი",
+  "main": "electron/main.js",
+  "author": "amachitadze",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.amachitadze.avmadrive",
+    "productName": "AvmaDrive",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["electron/**", "index.html", "sw.js", "manifest.webmanifest", "assets/**", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png",
+      "artifactName": "AvmaDrive-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "AvmaDrive"
+    }
+  }
+}

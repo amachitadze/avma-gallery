@@ -6,6 +6,15 @@
 - ონლაინ ვერსია (GitHub Pages): https://amachitadze.github.io/avma-gallery/
 - კოდი: https://github.com/amachitadze/avma-gallery
 
+## ვარიანტი 0. კომპიუტერის პროგრამა (Windows)
+PowerShell-ში გაუშვი:
+```powershell
+irm https://raw.githubusercontent.com/amachitadze/avma-gallery/main/install.ps1 | iex
+```
+ან ჩამოტვირთე `AvmaDrive-Setup.exe` [Releases](https://github.com/amachitadze/avma-gallery/releases/latest)-დან. პროგრამა Start მენიუსა და Desktop-ზე გაჩნდება; საქაღალდეებზე წვდომა მუდმივია.
+
+**ახალი ვერსიის გამოშვება:** `package.json`-ში გაზარდე `version`, შემდეგ `git tag v1.0.0 && git push origin v1.0.0`. GitHub Actions ააგებს ინსტალერს და Release-ში ატვირთავს. ლოკალურად გასაშვებად: `npm install && npm start`.
+
 ## ვარიანტი 1. გამოყენება ონლაინ (ყველაზე მარტივი)
 1. გახსენი https://localgallery.vercel.app/ (ან https://amachitadze.github.io/avma-gallery/) **Chrome-ში ან Edge-ში** (კომპიუტერზე).
 2. დააჭირე **„ფოლდერის სკანირება“** და აირჩიე საქაღალდე ფოტოებით.
