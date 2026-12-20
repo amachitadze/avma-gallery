@@ -979,6 +979,18 @@ const defaultCategories = [
             runSearchNow();
         }
 
+        function setEmpty(kind) {
+            const T = {
+                first: ['დაიწყე შენი პირველი საქაღალდით', 'აირჩიე საქაღალდე კომპიუტერიდან. ფაილები არსად იტვირთება და თავის ადგილას რჩება.', true],
+                filter: ['ამ ფილტრით საქაღალდე არ არის', 'სცადე სხვა კატეგორია ან აირჩიე „ყველა საქაღალდე“.', false],
+                search: ['არაფერი მოიძებნა', 'შეამოწმე მართლწერა ან სცადე სხვა სიტყვა.', false],
+                inside: ['ამ საქაღალდეში ფაილები არ არის', 'დაამატე ფაილები საქაღალდეში დისკზე და დააჭირე „განახლება დისკიდან“.', false]
+            }[kind];
+            const e = (id) => document.getElementById(id);
+            if (!T || !e('emptyTitle')) return;
+            e('emptyTitle').textContent = T[0]; e('emptyText').textContent = T[1];
+            e('emptyAction').classList.toggle('hidden', !T[2]);
+        }
         function renderSearchResults(container, emptyState) {
             const c = getCrit();
             const res = runSearch(c);
@@ -989,7 +1001,7 @@ const defaultCategories = [
 
             if (res.folders.length === 0 && res.files.length === 0) {
                 container.innerHTML = '';
-                emptyState.classList.remove('hidden'); emptyState.classList.add('flex');
+                setEmpty('search'); emptyState.classList.remove('hidden'); emptyState.classList.add('flex');
                 return;
             }
             emptyState.classList.remove('flex'); emptyState.classList.add('hidden');
@@ -1194,25 +1206,7 @@ const defaultCategories = [
                 const initials = Array.from(text.split(/\s+/).filter(Boolean).slice(0, 2).map(x => Array.from(x)[0] || '').join('') || '?').join('');
                 body = `<text x="${w / 2}" y="${h / 2}" dy=".35em" text-anchor="middle" fill="#fff" font-family="${font}" font-size="${Math.round(h * 0.42)}" font-weight="700">${esc2(initials)}</text>`;
             } else {
-                const maxChars = 16;
-                const lines = [];
-                let cur = '';
-                text.split(/\s+/).filter(Boolean).forEach(word => {
-                    let wd = Array.from(word);
-                    while (wd.length > maxChars) { if (cur) { lines.push(cur); cur = ''; } lines.push(wd.slice(0, maxChars).join('')); wd = wd.slice(maxChars); }
-                    word = wd.join('');
-                    if (!cur) cur = word;
-                    else if (Array.from(cur + ' ' + word).length <= maxChars) cur += ' ' + word;
-                    else { lines.push(cur); cur = word; }
-                });
-                if (cur) lines.push(cur);
-                let shown = lines.slice(0, 3);
-                if (lines.length > 3) shown[2] = Array.from(shown[2]).slice(0, maxChars - 1).join('') + '…';
-                if (!shown.length) shown = ['?'];
-                const fs = shown.length === 1 ? 52 : (shown.length === 2 ? 46 : 38);
-                const lh = fs * 1.25;
-                const y0 = h / 2 - ((shown.length - 1) * lh) / 2;
-                body = shown.map((ln, i) => `<text x="${w / 2}" y="${y0 + i * lh}" dy=".35em" text-anchor="middle" fill="#fff" font-family="${font}" font-size="${fs}" font-weight="600">${esc2(ln)}</text>`).join('');
+                body = `<g transform="translate(${w / 2 - 44} ${h / 2 - 34})" fill="#fff" fill-opacity=".9"><path d="M6 14a8 8 0 0 1 8-8h22l10 12h30a8 8 0 0 1 8 8v36a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8z"/></g>`;
             }
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a1a1a6"/><stop offset="1" stop-color="#636366"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/>${body}</svg>`;
             return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg).replace(/'/g, '%27');
@@ -1327,6 +1321,7 @@ const defaultCategories = [
                 let hasItems = subfolders.length > 0 || mediaList.length > 0;
 
                 if (!hasItems) {
+                    setEmpty('inside');
                     emptyState.classList.remove('hidden');
                     emptyState.classList.add('flex');
                     return;
@@ -1423,6 +1418,7 @@ const defaultCategories = [
             });
 
             if (filtered.length === 0) {
+                setEmpty(!folders.length ? 'first' : 'filter');
                 emptyState.classList.remove('hidden');
                 emptyState.classList.add('flex');
                 return;
@@ -1460,11 +1456,11 @@ const defaultCategories = [
                                 </span>
                             </div>
 
-                            ${subCount > 0 ? `<span class="absolute top-2 left-2 bg-indigo-600 text-white text-[10px] font-semibold px-2 py-0.5 rounded-xl shadow">${subCount} ქვესაქაღალდე</span>` : ''}
+                            ${subCount > 0 ? `<span class="absolute top-2 left-2 bg-indigo-600 text-white text-[11px] font-semibold px-2 py-0.5 rounded-xl shadow">${subCount} ქვესაქაღალდე</span>` : ''}
                         </div>
                         <div class="p-3.5 flex-1 flex flex-col justify-between">
                             <div>
-                                <h3 onclick="navigateToFolder('${folder.id}')" class="font-semibold text-slate-900 dark:text-white text-sm truncate mb-1 cursor-pointer hover:text-indigo-600 transition" title="${folder.name}">${folder.name}</h3>
+                                <h2 onclick="navigateToFolder('${folder.id}')" class="font-semibold text-slate-900 dark:text-white text-sm truncate mb-1 cursor-pointer hover:text-indigo-600 transition" title="${folder.name}">${folder.name}</h2>
                             </div>
                         </div>
                     `;
@@ -1485,7 +1481,7 @@ const defaultCategories = [
                         <div class="flex items-center gap-3 cursor-pointer min-w-0 flex-1" onclick="navigateToFolder('${folder.id}')">
                             <img src="${imgUrl}" alt="${folder.name}" data-fb="${fallbackImg}" onerror="this.onerror=null;this.src=this.dataset.fb" class="w-12 h-12 rounded-xl object-cover bg-slate-100 dark:bg-slate-800 flex-shrink-0">
                             <div class="min-w-0">
-                                <h3 class="font-semibold text-slate-900 dark:text-white text-sm mb-0.5 hover:text-indigo-600 truncate">${folder.name} ${subCount > 0 ? `<span class="text-xs text-indigo-500 ml-1">(${subCount} ქვესაქაღალდე)</span>` : ''}</h3>
+                                <h2 class="font-semibold text-slate-900 dark:text-white text-sm mb-0.5 hover:text-indigo-600 truncate">${folder.name} ${subCount > 0 ? `<span class="text-xs text-indigo-500 ml-1">(${subCount} ქვესაქაღალდე)</span>` : ''}</h2>
                                 <p class="text-xs text-slate-400">მედია ფაილების მენეჯერი</p>
                             </div>
                         </div>

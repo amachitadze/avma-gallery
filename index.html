@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>AvmaDrive</title>
     <meta name="theme-color" content="#f5f5f7">
-        <link rel="stylesheet" href="assets/css/inter.css?v=14">
-    <link rel="stylesheet" href="assets/css/fontawesome.css?v=14">
-    <link rel="stylesheet" href="assets/css/tailwind.css?v=14">
-    <link rel="stylesheet" href="assets/css/googlesans.css?v=14">
-    <link rel="stylesheet" href="assets/css/theme.css?v=14">
+        <link rel="stylesheet" href="assets/css/inter.css?v=15">
+    <link rel="stylesheet" href="assets/css/fontawesome.css?v=15">
+    <link rel="stylesheet" href="assets/css/tailwind.css?v=15">
+    <link rel="stylesheet" href="assets/css/googlesans.css?v=15">
+    <link rel="stylesheet" href="assets/css/theme.css?v=15">
     <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
     <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
     <style>
@@ -75,7 +75,7 @@
         <div class="group h-16 px-5 flex-shrink-0 flex items-center justify-between border-b border-slate-200 dark:border-slate-800">
             <div class="flex items-center space-x-3">
                 <span class="relative flex-shrink-0">
-                <button type="button" onclick="toggleSidebarCollapse()" id="sidebarToggleLogo" data-tip="მენიუს დაკეცვა" data-tip-always class="relative w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 flex items-center justify-center text-white flex-shrink-0 cursor-pointer transition">
+                <button type="button" onclick="toggleSidebarCollapse()" id="sidebarToggleLogo" aria-label="მენიუს დაკეცვა" data-tip="მენიუს დაკეცვა" data-tip-always class="relative w-9 h-9 rounded-xl bg-indigo-600 hover:bg-indigo-700 flex items-center justify-center text-white flex-shrink-0 cursor-pointer transition">
                     <i class="fa-solid fa-hard-drive group-hover:hidden"></i>
                     <i id="sidebarToggleIcon" class="fa-solid fa-angles-left hidden group-hover:inline"></i>
                 </button>
@@ -90,7 +90,7 @@
 
         <div class="sb-scroll flex-1 overflow-y-auto overflow-x-hidden px-4 py-6 space-y-6">
             <div>
-                <div class="sb-hide text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-3 mb-2">მთავარი</div>
+                <div class="sb-hide text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-3 mb-2">მთავარი</div>
                 <div class="space-y-1">
                     <a href="#" data-tip="ყველა საქაღალდე" onclick="filterCategory('all', event)" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium bg-indigo-50 text-indigo-600 dark:bg-indigo-950/55 dark:text-indigo-400 transition">
                         <i class="fa-solid fa-folder-open w-5"></i>
@@ -122,7 +122,7 @@
 
             <div>
                 <div class="sb-hide flex items-center justify-between px-3 mb-2">
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">კატეგორიები</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">კატეგორიები</span>
                     <button onclick="openCategoryModal()" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 text-xs font-medium flex items-center space-x-1 cursor-pointer">
                         <i class="fa-solid fa-plus"></i> <span>ახალი</span>
                     </button>
@@ -132,7 +132,7 @@
 
             <div>
                 <div class="sb-hide flex items-center justify-between px-3 mb-2">
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">ალბომები</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">ალბომები</span>
                     <button onclick="albumCreate()" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 text-xs font-medium flex items-center space-x-1 cursor-pointer">
                         <i class="fa-solid fa-plus"></i> <span>ახალი</span>
                     </button>
@@ -142,7 +142,7 @@
 
             <div class="sb-hide">
                 <div class="flex items-center justify-between px-3 mb-2">
-                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">ადამიანების ტეგები</span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">ადამიანების ტეგები</span>
                 </div>
                 <div id="tagsListContainer" class="space-y-1"></div>
             </div>
@@ -340,7 +340,7 @@
                             <button type="button" onclick="applySearchPanel()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium transition cursor-pointer"><i class="fa-solid fa-magnifying-glass text-xs mr-1.5"></i>ძიება</button>
                         </div>
                     </div>
-                    <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="მოძებნე საქაღალდე ან ტეგი..." class="w-full pl-10 pr-10 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-slate-800 dark:text-slate-100 placeholder-slate-400 transition">
+                    <input type="text" id="searchInput" aria-label="საქაღალდის ან ტეგის ძიება" oninput="handleSearch(this.value)" placeholder="მოძებნე საქაღალდე ან ტეგი..." class="w-full pl-10 pr-10 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 text-slate-800 dark:text-slate-100 placeholder-slate-400 transition">
                 </div>
             </div>
 
@@ -401,8 +401,9 @@
                 <div class="w-16 h-16 bg-slate-100 dark:bg-slate-800 rounded-xl flex items-center justify-center text-slate-400 mb-4 text-xl">
                     <i class="fa-solid fa-folder-open"></i>
                 </div>
-                <h3 class="text-base font-semibold text-slate-700 dark:text-slate-300">საქაღალდეები ვერ მოიძებნა</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">დაამატე საქაღალდე: დააჭირე „საქაღალდის არჩევა“.</p>
+                <h3 id="emptyTitle" class="text-base font-semibold text-slate-700 dark:text-slate-300">დაიწყე შენი პირველი საქაღალდით</h3>
+                <p id="emptyText" class="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-sm">აირჩიე საქაღალდე კომპიუტერიდან. ფაილები არსად იტვირთება და თავის ადგილას რჩება.</p>
+                <button type="button" id="emptyAction" onclick="startFolderImport()" class="mt-5 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium cursor-pointer transition"><i class="fa-solid fa-folder-plus mr-2"></i>საქაღალდის არჩევა</button>
             </div>
         </main>
     </div>
@@ -611,12 +612,12 @@
         </div>
     </div>
 
-    <script src="assets/lang/es.js?v=14"></script>
-    <script src="assets/js/i18n.js?v=14"></script>
-    <script src="assets/js/app.js?v=14"></script>
-    <script src="assets/js/extras.js?v=14"></script>
-    <script src="assets/js/features.js?v=14"></script>
-    <script src="assets/js/editor.js?v=14"></script>
-    <script src="assets/js/trash.js?v=14"></script>
+    <script src="assets/lang/es.js?v=15"></script>
+    <script src="assets/js/i18n.js?v=15"></script>
+    <script src="assets/js/app.js?v=15"></script>
+    <script src="assets/js/extras.js?v=15"></script>
+    <script src="assets/js/features.js?v=15"></script>
+    <script src="assets/js/editor.js?v=15"></script>
+    <script src="assets/js/trash.js?v=15"></script>
 </body>
 </html>

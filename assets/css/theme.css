@@ -86,3 +86,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .tr-pick:disabled { opacity: .45; cursor: default; }
 .tr-pick em { margin-left: auto; font-size: .7rem; color: var(--mu); font-style: normal; }
 .tr-drop { outline: 2px solid var(--ac) !important; outline-offset: 2px; background: rgba(0, 122, 255, .08); }
+
+/* a11y: bigger hit areas, readable small text */
+#backupInd::after { content: ''; position: absolute; inset: -9px; }
+.sb-hide button.text-indigo-600 { min-height: 32px; padding: 0 .5rem; display: inline-flex; align-items: center; }
+#foldersContainer button { min-width: 32px; min-height: 32px; }

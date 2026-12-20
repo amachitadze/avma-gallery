@@ -582,5 +582,14 @@ window.LANG_ES = {
 "დისკთან დაკავშირებული საქაღალდე არ არის.": "No hay carpetas conectadas al disco.",
 "აქ არის": "Está aquí",
 "ფაილები დაბრუნდა თავის ადგილას": "Los archivos volvieron a su sitio",
-"რუკის ფონისთვის ინტერნეტია საჭირო. შეამოწმე კავშირი და გახსენი რუკა ხელახლა. ფოტოების წერტილები ინტერნეტის გარეშეც ჩანს.": "El fondo del mapa necesita internet. Revisa la conexión y abre el mapa de nuevo. Los puntos de tus fotos se ven también sin conexión."
+"რუკის ფონისთვის ინტერნეტია საჭირო. შეამოწმე კავშირი და გახსენი რუკა ხელახლა. ფოტოების წერტილები ინტერნეტის გარეშეც ჩანს.": "El fondo del mapa necesita internet. Revisa la conexión y abre el mapa de nuevo. Los puntos de tus fotos se ven también sin conexión.",
+"დაიწყე შენი პირველი საქაღალდით": "Empieza con tu primera carpeta",
+"აირჩიე საქაღალდე კომპიუტერიდან. ფაილები არსად იტვირთება და თავის ადგილას რჩება.": "Elige una carpeta de tu ordenador. Los archivos no se suben a ningún sitio y se quedan donde están.",
+"ამ ფილტრით საქაღალდე არ არის": "No hay carpetas con este filtro",
+"სცადე სხვა კატეგორია ან აირჩიე „ყველა საქაღალდე“.": "Prueba otra categoría o elige «Todas las carpetas».",
+"არაფერი მოიძებნა": "No se encontró nada",
+"შეამოწმე მართლწერა ან სცადე სხვა სიტყვა.": "Revisa la ortografía o prueba otra palabra.",
+"ამ საქაღალდეში ფაილები არ არის": "No hay archivos en esta carpeta",
+"დაამატე ფაილები საქაღალდეში დისკზე და დააჭირე „განახლება დისკიდან“.": "Añade archivos a la carpeta en el disco y pulsa «Actualizar desde el disco».",
+"საქაღალდის ან ტეგის ძიება": "Buscar carpeta o etiqueta"
 };
