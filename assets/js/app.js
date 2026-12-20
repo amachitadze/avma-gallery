@@ -4,24 +4,7 @@ const defaultCategories = [
             { id: 'media', name: 'ფოტოები / მედია', icon: 'fa-images', color: '#ff9f0a' }
         ];
 
-        let defaultInitialFolders = [
-            {
-                id: '1',
-                parentId: null,
-                name: 'დიზაინ პროექტები',
-                link: 'D:\\Designs',
-                image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80',
-                category: 'work',
-                photosCount: 3,
-                videosCount: 1,
-                mediaFiles: [
-                    { type: 'image', url: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80', name: 'Design_Abstract_1.jpg', date: '2026-03-12 14:20', tags: ['ნინო', 'საბა'] },
-                    { type: 'image', url: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80', name: 'Cyberpunk_UI.jpg', date: '2026-02-18 09:15', tags: ['საბა'] },
-                    { type: 'image', url: 'https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=1200&q=80', name: 'Minimalist_Desk.jpg', date: '2026-01-05 18:40', tags: [] },
-                    { type: 'video', url: 'https://assets.mixkit.co/videos/preview/mixkit-digital-animation-of-screens-and-lights-31952-large.mp4', name: 'Animation_Showreel.mp4', date: '2026-03-01 11:10', tags: ['ნინო'] }
-                ]
-            }
-        ];
+        let defaultInitialFolders = [];   // the library starts empty: nothing is fetched from the internet
 
         let categories = defaultCategories.map(c => ({ ...c }));
         let folders = [];
@@ -1355,6 +1338,7 @@ const defaultCategories = [
                 // Render Subfolders first
                 subfolders.forEach(folder => {
                     const card = document.createElement('div');
+                    card.dataset.fid = folder.id;
                     card.className = "group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col cursor-pointer relative";
                     card.onclick = () => navigateToFolder(folder.id);
                     
@@ -1491,6 +1475,7 @@ const defaultCategories = [
                 filtered.forEach(folder => {
                     const row = document.createElement('div');
                     row.className = "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-3 sm:p-4 flex items-center justify-between gap-2 shadow-sm hover:border-indigo-500/50 transition";
+                    row.dataset.fid = folder.id;
                     
                     const fallbackImg = folderFallbackImg(folder.name, 100, 100);
                     const imgUrl = folder.image ? folder.image : fallbackImg;
@@ -1734,11 +1719,9 @@ const defaultCategories = [
                     link,
                     image,
                     category,
-                    photosCount: 1,
+                    photosCount: image ? 1 : 0,
                     videosCount: 0,
-                    mediaFiles: [
-                        { type: 'image', url: image || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80', name: 'Sample_Photo.jpg', date: '2026-06-01 10:00', tags: [] }
-                    ]
+                    mediaFiles: image ? [{ type: 'image', url: image, name: 'Cover.jpg', date: fmtDate(Date.now()), tags: [] }] : []
                 });
                 setTimeout(() => toast('საქაღალდე დაემატა, მაგრამ ფაილები არ ჩატვირთულა. გამოიყენეთ „არჩევა“ ღილაკი მონაცემების წასაკითხად', 6000), 50);
             }
@@ -3805,6 +3788,7 @@ const defaultCategories = [
             if (item.local && window.renameCurrent) {
                 const sep = document.createElement('div'); sep.className = 'border-t border-white/10 my-1'; menu.appendChild(sep);
                 add('fa-pen', 'გადარქმევა (F2)', renameCurrent);
+                add('fa-folder-tree', 'საქაღალდეში გადატანა…', moveCurrent);
                 add('fa-trash-can', 'სანაგვეში გადატანა (Delete)', trashCurrent);
             }
 

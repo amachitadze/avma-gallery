@@ -575,5 +575,12 @@ window.LANG_ES = {
 "ფაილი სხვა პროგრამაშია გახსნილი. დახურე და ცადე ისევ": "El archivo está abierto en otro programa. Ciérralo e inténtalo de nuevo",
 "ფაილი დისკზე ვერ მოიძებნა. განაახლე საქაღალდე": "No se encontró el archivo en el disco. Actualiza la carpeta",
 "დისკზე თავისუფალი ადგილი არ არის": "No hay espacio libre en el disco",
-"ბიბლიოთეკა": "Biblioteca"
+"ბიბლიოთეკა": "Biblioteca",
+"გადატანა": "Mover",
+"საქაღალდეში გადატანა…": "Mover a una carpeta…",
+"აირჩიე საქაღალდე. ფაილები დისკზეც გადაინაცვლებს.": "Elige una carpeta. Los archivos también se moverán en el disco.",
+"დისკთან დაკავშირებული საქაღალდე არ არის.": "No hay carpetas conectadas al disco.",
+"აქ არის": "Está aquí",
+"ფაილები დაბრუნდა თავის ადგილას": "Los archivos volvieron a su sitio",
+"რუკის ფონისთვის ინტერნეტია საჭირო. შეამოწმე კავშირი და გახსენი რუკა ხელახლა. ფოტოების წერტილები ინტერნეტის გარეშეც ჩანს.": "El fondo del mapa necesita internet. Revisa la conexión y abre el mapa de nuevo. Los puntos de tus fotos se ven también sin conexión."
 };

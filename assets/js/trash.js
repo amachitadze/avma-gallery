@@ -376,7 +376,7 @@
             const n = pick.length;
             const go = await choiceDialog(
                 a === 'empty' ? 'სანაგვის დაცლა' : 'სამუდამოდ წაშლა',
-                (n === 1 ? '„' + pick[0].name + '“ სამუდამოდ წაიშლება' : n + ' ფაილი სამუდამოდ წაიშლება') + ' დისკიდან. მათი დაბრუნება ვეღარ მოხერხდება.',
+                (n === 1 ? '„' + pick[0].name + '“ სამუდამოდ წაიშლება' : n + ' ფაილი სამუდამოდ წაიშლება') + ' დისკიდან და Windows-ის სანაგვეშიც (Recycle Bin) არ მოხვდება. დაბრუნება ვეღარ მოხერხდება.',
                 [{ label: 'გაუქმება', value: false, primary: true }, { label: n === 1 ? 'წაშლა სამუდამოდ' : 'წაშლა სამუდამოდ (' + n + ')', value: true, danger: true }]
             );
             if (!go) return;
@@ -487,10 +487,182 @@
         if (v) await renameItem(f, m, v);
     }
 
+    /* ---------- move files between folders (really moves them on the disk) ---------- */
+    // Copies a file into another connected folder, checks the size, then removes the original.
+    async function moveAcross(srcRoot, from, dstRoot, to) {
+        const srcDir = await dirAt(srcRoot, from.slice(0, -1), false);
+        const fh = await srcDir.getFileHandle(from[from.length - 1]);
+        const dstDir = await dirAt(dstRoot, to.slice(0, -1), true);
+        const dstName = await freeName(dstDir, to[to.length - 1]);
+        const file = await fh.getFile();
+        const nfh = await dstDir.getFileHandle(dstName, { create: true });
+        const w = await nfh.createWritable();
+        try { await file.stream().pipeTo(w); }
+        catch (e) { try { await dstDir.removeEntry(dstName); } catch (_) { /* ignore */ } throw e; }
+        const chk = await nfh.getFile();
+        if (chk.size !== file.size) { try { await dstDir.removeEntry(dstName); } catch (_) { /* ignore */ } throw new Error('copy-mismatch'); }
+        await srcDir.removeEntry(from[from.length - 1]);
+        return to.slice(0, -1).concat(dstName);
+    }
+    const folderSeg = (f) => f.subKey || (((f.mediaFiles || []).find((m) => m.path && m.path.length > 1) || { path: [f.name] }).path[0]);
+    function findLibItem(rid, path) {
+        const key = path.join('/');
+        for (const f of folders) {
+            if (f.rootId !== rid) continue;
+            const m = (f.mediaFiles || []).find((x) => x.path && x.path.join('/') === key);
+            if (m) return { folder: f, item: m };
+        }
+        return null;
+    }
+    // recs: [{ srcRid, srcPath, dstRid, dstDir: [segments], name }] -> done recs with final paths
+    async function relocate(recs) {
+        const done = []; let failed = 0, lastErr = null;
+        const need = new Set();
+        recs.forEach((r) => { need.add(r.srcRid); need.add(r.dstRid); });
+        for (const rid of need) { if (!(await writeAccess(rid))) return { done, failed: recs.length, lastErr: { name: 'NotAllowedError' } }; }
+        releaseViewer();
+        let n = 0;
+        for (const r of recs) {
+            try {
+                const lib = findLibItem(r.srcRid, r.srcPath);
+                const saved = lib ? clone(lib.item) : null;
+                const dstPath = r.dstDir.concat(r.name || r.srcPath[r.srcPath.length - 1]);
+                const sRoot = handleOf(r.srcRid), dRoot = handleOf(r.dstRid);
+                const final = r.srcRid === r.dstRid ? await moveFile(sRoot, r.srcPath, dstPath, false) : await moveAcross(sRoot, r.srcPath, dRoot, dstPath);
+                if (lib) { lib.folder.mediaFiles = lib.folder.mediaFiles.filter((m) => m !== lib.item); recountFolder(lib.folder); }
+                dropCaches(r.srcRid, r.srcPath);
+                const sn = (rootFolder(r.srcRid) || {}).name || '', dn = (rootFolder(r.dstRid) || {}).name || '';
+                const oldKey = sn + AK + r.srcPath.join('/'), newKey = dn + AK + final.join('/');
+                (albums || []).forEach((a) => { a.items = (a.items || []).map((k) => (k === oldKey ? newKey : k)); });
+                await addToLibrary(r.dstRid, final, saved);
+                done.push({ srcRid: r.dstRid, srcPath: final, dstRid: r.srcRid, dstDir: r.srcPath.slice(0, -1), name: r.srcPath[r.srcPath.length - 1] });
+                n++;
+                if (recs.length > 4) toast('გადააქვს… ' + n + '/' + recs.length, 1500);
+            } catch (e) { failed++; lastErr = e; console.warn(e); }
+        }
+        return { done, failed, lastErr };
+    }
+    async function moveItems(list, target) {
+        if (!target || !target.rootId || !handleOf(target.rootId)) { toast('ეს საქაღალდე დისკზე არ არის მიერთებული, ამიტომ ფაილები ვერ გადავა', 6000); return []; }
+        const trid = target.rootId;
+        const dstDir = target.id === trid ? [] : [folderSeg(target)];
+        const movable = list.filter((x) => x && x.item && x.item.local && x.item.path && x.folder !== target && handleOf(x.folder.rootId));
+        if (!movable.length) { toast(list.length ? 'ფაილები უკვე ამ საქაღალდეშია ან დისკზე არ არის მიერთებული' : 'ფაილი არ არის მონიშნული'); return []; }
+        const res = await relocate(movable.map((x) => ({ srcRid: x.folder.rootId, srcPath: x.item.path.slice(), dstRid: trid, dstDir })));
+        if (res.done.length) {
+            clearSelection();
+            await persistData();
+            renderFolders();
+            const where = target.name;
+            const label = res.done.length === 1 ? '„' + movable[0].item.name + '“ გადავიდა: ' + where : res.done.length + ' ფაილი გადავიდა: ' + where;
+            pushUndo(label + (res.failed ? ' (' + res.failed + ' ვერ გადავიდა)' : ''), () => {
+                relocate(res.done.map((d) => Object.assign({}, d))).then(async (r2) => {
+                    await persistData(); renderFolders();
+                    toast(r2.failed ? (r2.failed + ' ფაილი ვერ დაბრუნდა: ' + diskError(r2.lastErr)) : 'ფაილები დაბრუნდა თავის ადგილას', r2.failed ? 8000 : 3500);
+                });
+            }, null, '');
+        } else if (res.failed) {
+            toast('ვერ გადავიდა: ' + diskError(res.lastErr), 8000);
+        }
+        if (res.done.length && res.failed) toast(res.done.length + ' გადავიდა, ' + res.failed + ' ვერ გადავიდა: ' + diskError(res.lastErr), 8000);
+        return res.done;
+    }
+    function selectedList() {
+        return [...selected].map((k) => {
+            const p = selKeyParts(k);
+            const f = folders.find((x) => String(x.id) === p.fid);
+            const m = f && f.mediaFiles && f.mediaFiles[p.idx];
+            return m ? { folder: f, item: m } : null;
+        }).filter(Boolean);
+    }
+    function pickFolder(count, exclude) {
+        return new Promise((resolve) => {
+            const roots = folders.filter((f) => f.id === f.rootId && handleOf(f.id));
+            const ov = document.createElement('div');
+            ov.id = 'trMove';
+            ov.className = 'tr-ov fixed inset-0';
+            let html = '<div class="tr-box tr-small"><div class="tr-head"><h3><i class="fa-solid fa-folder-tree"></i>გადატანა · ' + count + '</h3><button type="button" class="tr-x" aria-label="დახურვა"><i class="fa-solid fa-xmark"></i></button></div><div class="tr-note">აირჩიე საქაღალდე. ფაილები დისკზეც გადაინაცვლებს.</div><div class="tr-body tr-list">';
+            if (!roots.length) html += '<div class="tr-empty"><p>დისკთან დაკავშირებული საქაღალდე არ არის.</p></div>';
+            roots.forEach((r) => {
+                const subs = folders.filter((f) => f.rootId === r.id && f !== r && f.parentId === r.id);
+                [r].concat(subs).forEach((f, i) => {
+                    html += '<button type="button" class="tr-pick' + (i ? ' sub' : '') + '" data-id="' + esc(f.id) + '"' + (f === exclude ? ' disabled' : '') + '><i class="fa-solid ' + (i ? 'fa-folder' : 'fa-folder-open') + '"></i><span>' + esc(f.name) + '</span>' + (f === exclude ? '<em>აქ არის</em>' : '') + '</button>';
+                });
+            });
+            html += '</div><div class="tr-foot"><div class="tr-foot-l"></div><div class="tr-foot-r"><button type="button" class="tr-btn" data-a="x">გაუქმება</button><button type="button" class="tr-btn primary" data-a="ok" disabled>გადატანა</button></div></div></div>';
+            ov.innerHTML = html;
+            document.body.appendChild(ov);
+            let chosen = null;
+            const close = (v) => { document.removeEventListener('keydown', key, true); ov.remove(); resolve(v); };
+            const key = (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(null); } };
+            document.addEventListener('keydown', key, true);
+            ov.querySelectorAll('.tr-pick').forEach((b) => { b.onclick = () => { chosen = b.dataset.id; ov.querySelectorAll('.tr-pick').forEach((x) => x.classList.toggle('on', x === b)); ov.querySelector('[data-a="ok"]').disabled = false; }; b.ondblclick = () => { chosen = b.dataset.id; close(chosen); }; });
+            ov.querySelector('.tr-x').onclick = () => close(null);
+            ov.querySelector('[data-a="x"]').onclick = () => close(null);
+            ov.querySelector('[data-a="ok"]').onclick = () => close(chosen);
+            ov.onclick = (e) => { if (e.target === ov) close(null); };
+        });
+    }
+    async function moveSelected() {
+        const list = selectedList();
+        if (!list.length) return;
+        const only = new Set(list.map((x) => x.folder));
+        const id = await pickFolder(list.length, only.size === 1 ? [...only][0] : null);
+        if (!id) return;
+        await moveItems(list, folders.find((f) => String(f.id) === String(id)));
+    }
+    async function moveCurrent() {
+        const cur = currentGalleryItem();
+        if (!cur) return;
+        const idx = currentGalleryIndex;
+        const id = await pickFolder(1, cur.folder);
+        if (!id) return;
+        const res = await moveItems([cur], folders.find((f) => String(f.id) === String(id)));
+        if (res && res.length) {
+            const n = (cur.folder.mediaFiles || []).length;
+            if (!n) closeGalleryModal(); else { currentGalleryIndex = Math.min(idx, n - 1); renderGalleryViewer(); }
+        }
+    }
+    // drag files onto a folder card
+    (function () {
+        const box = $('foldersContainer');
+        if (!box) return;
+        let drag = null;
+        const keysFor = (card) => (selected.has(card.dataset.sel) ? [...selected] : [card.dataset.sel]);
+        box.addEventListener('mouseover', (e) => { const c = e.target.closest && e.target.closest('[data-sel]'); if (c && !c.draggable) c.draggable = true; });
+        box.addEventListener('dragstart', (e) => {
+            const c = e.target.closest && e.target.closest('[data-sel]');
+            if (!c) return;
+            drag = keysFor(c);
+            e.dataTransfer.effectAllowed = 'move';
+            try { e.dataTransfer.setData('text/plain', 'AvmaDrive:' + drag.length); } catch (x) { /* ignore */ }
+        });
+        box.addEventListener('dragend', () => { drag = null; box.querySelectorAll('.tr-drop').forEach((x) => x.classList.remove('tr-drop')); });
+        box.addEventListener('dragover', (e) => {
+            const t = e.target.closest && e.target.closest('[data-fid]');
+            if (!drag || !t) return;
+            e.preventDefault(); e.dataTransfer.dropEffect = 'move';
+            box.querySelectorAll('.tr-drop').forEach((x) => { if (x !== t) x.classList.remove('tr-drop'); });
+            t.classList.add('tr-drop');
+        });
+        box.addEventListener('dragleave', (e) => { const t = e.target.closest && e.target.closest('[data-fid]'); if (t && !t.contains(e.relatedTarget)) t.classList.remove('tr-drop'); });
+        box.addEventListener('drop', (e) => {
+            const t = e.target.closest && e.target.closest('[data-fid]');
+            if (!drag || !t) return;
+            e.preventDefault(); t.classList.remove('tr-drop');
+            const keys = drag; drag = null;
+            const target = folders.find((f) => String(f.id) === t.dataset.fid);
+            const list = keys.map((k) => { const p = selKeyParts(k); const f = folders.find((x) => String(x.id) === p.fid); const m = f && f.mediaFiles && f.mediaFiles[p.idx]; return m ? { folder: f, item: m } : null; }).filter(Boolean);
+            moveItems(list, target);
+        });
+    })();
+
+    window.moveSelected = moveSelected;
+    window.moveCurrent = moveCurrent;
     window.trashSelected = trashSelected;
     window.trashCurrent = trashCurrent;
     window.renameCurrent = renameCurrent;
     window.renameSelected = renameSelected;
     window.openTrash = openTrash;
-    window.AvmaFiles = { trashItems, renameItem, TRASH };
+    window.AvmaFiles = { trashItems, renameItem, moveItems, TRASH };
 })();

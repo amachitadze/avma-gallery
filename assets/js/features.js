@@ -278,9 +278,7 @@
     /* ======================= MAP ======================= */
     let leafletP = null;
     const LEAFLET_SRC = [
-        ['assets/vendor/leaflet/leaflet.css?v=12', 'assets/vendor/leaflet/leaflet.js?v=12'],
-        ['https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css', 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js'],
-        ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js']
+        ['assets/vendor/leaflet/leaflet.css?v=14', 'assets/vendor/leaflet/leaflet.js?v=14']
     ];
     function loadLeaflet() {
         if (window.L) return Promise.resolve();
@@ -311,21 +309,32 @@
         const el = panel('mapModal', 'რუკა', 'fa-map-location-dot', '<span id="mapStat" class="text-xs text-slate-500 truncate"></span>');
         const body = el.querySelector('.pn-body');
         body.innerHTML = `<div id="mapEl" class="absolute inset-0 bg-slate-200 dark:bg-slate-800"></div>
-            <div id="mapNote" class="absolute left-2 bottom-2 right-2 sm:right-auto sm:max-w-md z-[500] text-[11px] text-slate-600 dark:text-slate-300 bg-white/90 dark:bg-slate-900/90 rounded-xl px-3 py-2 shadow">რუკის ფონი იტვირთება OpenStreetMap-იდან და ინტერნეტი სჭირდება (ითხოვება მხოლოდ ნანახი არეალის ფილები; შენი ფოტოები და კოორდინატები არსად იგზავნება). ინტერნეტის გარეშე წერტილები მაინც ჩანს.</div>
+            <div id="mapNote" class="absolute left-2 bottom-2 right-2 sm:right-auto sm:max-w-md z-[500] text-[11px] text-slate-600 dark:text-slate-300 bg-white/90 dark:bg-slate-900/90 rounded-xl px-3 py-2 shadow">რუკის ფონი იტვირთება ინტერნეტიდან, ამიტომ რუკას კავშირი სჭირდება (ითხოვება მხოლოდ ნანახი არეალის ფილები; შენი ფოტოები და კოორდინატები არსად იგზავნება). ინტერნეტის გარეშე წერტილები მაინც ჩანს.</div>
             <div id="mapSide" class="hidden absolute z-[600] bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-2xl flex-col inset-x-0 bottom-0 max-h-[55%] border-t rounded-t-2xl sm:inset-x-auto sm:right-0 sm:top-0 sm:bottom-0 sm:w-80 sm:max-h-none sm:border-l sm:border-t-0 sm:rounded-none"></div>`;
         const stat = $('mapStat');
-        if (location.protocol === 'file:') { const n = $('mapNote'); if (n) n.textContent = 'გვერდი ფაილიდან (file://) გაქვს გახსნილი და OpenStreetMap ასეთ გვერდებს ბლოკავს, ამიტომ რუკის ფონი შეიძლება არ გამოჩნდეს. გახსენი აპი AvmaDrive.bat-ით (localhost) ან ონლაინ ვერსიით; წერტილები ფონის გარეშეც ჩანს.'; }
-        let stop = false, map = null, layer = null, pts = [], tileOk = false, tileErr = 0;
+                let stop = false, map = null, layer = null, pts = [], tileOk = false, tileErr = 0;
         closers.mapModal = () => { stop = true; if (map) { try { map.remove(); } catch (e) {} } };
         try { await loadLeaflet(); } catch (e) { body.innerHTML = '<div class="h-full flex flex-col items-center justify-center gap-2 text-sm text-slate-500 p-6 text-center"><div>რუკის ბიბლიოთეკა ვერ ჩაიტვირთა.</div><div class="text-xs">შეამოწმე, რომ საქაღალდე assets/vendor/leaflet ატვირთულია (leaflet.js და leaflet.css), ან გახსენი რუკა ინტერნეტით.</div><div class="text-[11px] text-slate-400 break-all">' + escH((e.tried || []).join(' · ')) + '</div></div>'; return; }
         if (!$('mapEl')) return;
         await asks;
         map = L.map('mapEl', { preferCanvas: true, worldCopyJump: true, zoomControl: true }).setView([30, 10], 2);
-        // OpenStreetMap first (works from http/https pages); it refuses pages opened as plain files (no Referer), then Esri takes over
+        // Esri first: it works for pages opened as local files (OpenStreetMap blocks those); OpenStreetMap is the backup
         const PROV = [
-            ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }],
-            ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles © Esri' }]
+            ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles © Esri' }],
+            ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }]
         ];
+        // the map background needs internet: say so clearly instead of showing a blank map
+        const netNote = (bad) => {
+            const n = $('mapNote'); if (!n) return;
+            n.classList.toggle('mapnote-bad', !!bad);
+            if (bad) n.textContent = 'რუკის ფონისთვის ინტერნეტია საჭირო. შეამოწმე კავშირი და გახსენი რუკა ხელახლა. ფოტოების წერტილები ინტერნეტის გარეშეც ჩანს.';
+        };
+        const onOffline = () => netNote(true);
+        const onOnline = () => { tileErr = 0; netNote(false); if (tiles) tiles.redraw(); };
+        window.addEventListener('offline', onOffline); window.addEventListener('online', onOnline);
+        const prevClose = closers.mapModal;
+        closers.mapModal = () => { window.removeEventListener('offline', onOffline); window.removeEventListener('online', onOnline); prevClose(); };
+        if (!navigator.onLine) netNote(true);
         let pi = 0, tiles = null;
         let useProv = () => {
             if (tiles) map.removeLayer(tiles);
@@ -335,7 +344,7 @@
             tiles.on('tileerror', () => {
                 if (tileOk || ++tileErr < 4) return;
                 if (pi < PROV.length - 1) { pi++; useProv(); }
-                else { const n = $('mapNote'); if (n) n.textContent = 'რუკის ფონი ვერ ჩაიტვირთა (ინტერნეტი არ არის?). ფოტოების წერტილები მაინც ჩანს.'; }
+                else { netNote(true); }
             });
         };
         let provTimer = null;
