@@ -278,7 +278,7 @@
     /* ======================= MAP ======================= */
     let leafletP = null;
     const LEAFLET_SRC = [
-        ['assets/vendor/leaflet/leaflet.css?v=18', 'assets/vendor/leaflet/leaflet.js?v=18']
+        ['assets/vendor/leaflet/leaflet.css?v=22', 'assets/vendor/leaflet/leaflet.js?v=22']
     ];
     function loadLeaflet() {
         if (window.L) return Promise.resolve();

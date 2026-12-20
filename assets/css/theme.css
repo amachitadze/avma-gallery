@@ -1,7 +1,7 @@
 /* AvmaDrive theme: calm, Apple-like look. Neutral grays, one blue accent, soft red for destructive actions.
    (The colors of the utility classes themselves live in tailwind.css; this file adds the finishing touches.) */
-:root { --ac: #007aff; --tx: #1d1d1f; --mu: #6e6e73; --ln: rgba(0, 0, 0, .08); --sf: #fff; --bg: #f5f5f7; --rd: #ff3b30; }
-.dark { --ac: #0a84ff; --tx: #f5f5f7; --mu: #98989d; --ln: rgba(255, 255, 255, .13); --sf: #1c1c1e; --bg: #000; --rd: #ff453a; }
+:root { --ac: #0066d6; --ac-h: #0057b8; --ac-soft: #e8f1fd; --tx: #1d1d1f; --mu: #6e6e73; --ln: #e5e5ea; --sf: #fff; --sf2: #f5f5f7; --bg: #fbfbfd; --rd: #ff3b30; --r: 20px; --sh: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px -12px rgba(0,0,0,.12); }
+.dark { --ac: #3d9bff; --ac-h: #6bb3ff; --ac-soft: #10253d; --tx: #f5f5f7; --mu: #a1a1a6; --ln: #38383a; --sf: #1c1c1e; --sf2: #2c2c2e; --bg: #000; --rd: #ff453a; --sh: 0 1px 2px rgba(0,0,0,.4), 0 12px 32px -12px rgba(0,0,0,.6); }
 
 body { font-family: 'Google Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', 'Noto Sans Georgian', sans-serif; -webkit-font-smoothing: antialiased; }
 .font-bold { font-weight: 600; }
@@ -102,3 +102,41 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 
 .add-main { height: 2.25rem; min-width: 2.25rem; padding: 0 .85rem 0 1rem; }
 @media (max-width: 639px) { .add-main { padding: 0; width: 2.25rem; } }
+
+/* ---- landing-page look: calm surfaces, 20px cards, 14px controls ---- */
+body { background: var(--bg); color: var(--tx); }
+main { background: var(--bg); }
+.dark main, .dark body { background: var(--bg); }
+header.h-16 { background: color-mix(in srgb, var(--bg) 80%, transparent) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-color: var(--ln) !important; }
+main h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -.01em; }
+/* folder cards and rows */
+#foldersContainer > .group { border-radius: var(--r); border: 1px solid var(--ln); background: var(--sf); box-shadow: var(--sh); transition: transform .2s ease, box-shadow .2s ease; }
+#foldersContainer > .group:hover { transform: translateY(-2px); border-color: var(--ln); }
+#foldersContainer > .group > div:first-child { border-radius: 0; }
+#foldersContainer > div:not(.group) { border-radius: 16px; border: 1px solid var(--ln); background: var(--sf); }
+#foldersContainer .rounded-xl { border-radius: 14px; }
+/* buttons and fields */
+header button, header input, #selBar button { border-radius: 14px; }
+#searchInput { border-radius: 14px; background: var(--sf2); }
+.add-main { height: 2.5rem; border-radius: 14px 0 0 14px; }
+#addMenuBtn { height: 2.5rem; border-radius: 0 14px 14px 0; }
+.tr-box, .tr-menu { border-radius: var(--r); }
+.tr-btn { border-radius: 14px; min-height: 2.5rem; }
+/* dialogs */
+.fixed.inset-0 > div[class*="bg-white"] { border-radius: var(--r); box-shadow: 0 24px 70px -12px rgba(0, 0, 0, .35); border-color: var(--ln); }
+/* sidebar */
+#sidebar { border-color: var(--ln); }
+#sidebar a, #sidebar button.flex { border-radius: 12px; }
+/* pill chips */
+#foldersContainer span.absolute, #foldersContainer .backdrop-blur-md { border-radius: 999px; }
+
+/* empty state: same voice as the landing hero */
+#emptyState { padding-top: 5rem; padding-bottom: 5rem; }
+#emptyState > div:first-child { width: 4.5rem; height: 4.5rem; border-radius: 22px; background: var(--ac-soft); color: var(--ac); font-size: 1.6rem; }
+#emptyState h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.01em; color: var(--tx); }
+#emptyState p { font-size: 1.02rem; color: var(--mu); margin-top: .6rem; }
+#emptyAction { min-height: 3rem; padding: 0 1.6rem; border-radius: 14px; font-size: 1rem; }
+
+/* onboarding guide: icon tile instead of screenshots */
+.guide-hero { height: 11rem; display: flex; align-items: center; justify-content: center; background: var(--ac-soft); }
+.guide-ic { width: 5.5rem; height: 5.5rem; border-radius: 26px; background: var(--ac); color: #fff; display: grid; place-items: center; box-shadow: var(--sh); }

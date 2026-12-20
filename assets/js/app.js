@@ -3963,15 +3963,21 @@ const defaultCategories = [
         /* ====================================================================
            Built-in guide (first visit + "როგორ გამოვიყენო?" button)
            ==================================================================== */
-        const GUIDE_IMGS = {"home": "assets/guide/home.webp", "folder": "assets/guide/folder.webp", "select": "assets/guide/select.webp", "search": "assets/guide/search.webp", "gallery": "assets/guide/gallery.webp", "install": "assets/guide/install.webp", "data": "assets/guide/data.webp"};
         const GUIDE_STEPS = [{"img": "home", "t": "კეთილი იყოს შენი მობრძანება AvmaDrive-ში", "b": "ეს არის შენი კომპიუტერის ფოტოებისა და ვიდეოების ორგანიზატორი. ფაილები არსად იტვირთება და ინტერნეტი არ სჭირდება. შენს ფაილებს აპი მხოლოდ შენი ბრძანებით ცვლის: გადარქმევა და სანაგვეში გადატანა."}, {"img": "folder", "t": "დაამატე საქაღალდე", "b": "დააჭირე „საქაღალდის არჩევას“ და აირჩიე საქაღალდე. ქვესაქაღალდეები თავისით შემოვა. როცა დისკზე ცვლილებაა, დააჭირე „განახლებას“: ახალი ფაილები დაემატება, ტეგები დარჩება."}, {"img": "folder", "t": "მოაწესრიგე", "b": "კატეგორიები ფერადი ჯგუფებია საქაღალდეებისთვის. ტეგებით ნიშნავ ფაილებს, მაგალითად ადამიანების სახელებით. ★-ით ნიშნავ ფავორიტებს, ყველა ფავორიტი ერთ სიაშია მარცხენა მენიუში."}, {"img": "select", "t": "მონიშნე და მართე", "b": "მონიშნე რამდენიმე ფაილი (Shift-ით დიაპაზონი) და ქვედა პანელიდან დაამატე ან მოხსენი ტეგი. „სანაგვეში“ (ან Delete) ფაილს სანაგვეში გადააქვს, არაფერი იკარგება: Ctrl+Z ან მენიუს „სანაგვე“ დაგიბრუნებს. სამუდამოდ ფაილი მხოლოდ სანაგვედან იშლება. „ამოღება“ ფაილს მხოლოდ ბიბლიოთეკიდან ხსნის და დისკზე არაფერს ცვლის."}, {"img": "search", "t": "იპოვე წამებში", "b": "ძიების ველში აკრიფე სიტყვა და იპოვის ფაილს, საქაღალდეს ან ტეგს. დასაზუსტებლად გამოიყენე tag:ზღვა, folder:ზაფხული, type:video, is:fav ან გახსენი ფილტრის პანელი."}, {"img": "gallery", "t": "უყურე კომფორტულად", "b": "ისრებით გადადიხარ წინა და შემდეგ ფაილზე, მაუსის ბორბლით ზუმავ, F არის სრული ეკრანი, R შემობრუნება, S ფავორიტი, F2 გადარქმევა. სათაურზე დაჭერა ფაილის მენიუს ხსნის, „ქავერად“ კი საქაღალდეს ქავერს უცვლის."}, {"img": "install", "t": "დააინსტალირე აპად", "b": "Windows-ზე გახსენი PowerShell და გაუშვი ინსტალაციის ბრძანება GitHub-ის გვერდიდან. აპი კომპიუტერში ჩაიწერება, Start მენიუსა და Desktop-ზე გამოჩნდება და ცალკე ფანჯარაში გაიხსნება, ინტერნეტის გარეშეც იმუშავებს."}, {"img": "data", "t": "დაიცავი მონაცემები", "b": "ტეგები და კატეგორიები ინახება შენს ბრაუზერში. ჩართე „ავტო-ბექაპი“ ან გააკეთე ექსპორტი, რომ ბრაუზერის გასუფთავებამ არაფერი წაგართვას. უკეთ მუშაობს Chrome-სა და Edge-ში."}, {"img": "home", "t": "ღია კოდი და განახლება", "b": "AvmaDrive ღია კოდის პროექტია. კოდი და ინსტალაციის ბრძანება GitHub-ზეა. განახლებისთვის ინსტალაციის ბრძანება ხელახლა გაუშვი.", "link": "https://github.com/amachitadze/avma-gallery"}];
         let guideIdx = 0;
         const guideOpen = () => { const m = document.getElementById('guideModal'); return !!m && !m.classList.contains('hidden'); };
         function guideRender() {
             const st = GUIDE_STEPS[guideIdx];
-            const img = document.getElementById('guideImg');
-            img.src = GUIDE_IMGS[st.img];
-            img.className = 'w-full h-full ' + (st.img === 'data' ? 'object-contain' : 'object-cover object-left-top');
+            const P = {
+                home: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+                folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 11v5m-2.5-2.5h5"/>',
+                select: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+                search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+                gallery: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',
+                install: '<path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/>',
+                data: '<path d="M20 12l-8 8-9-9V4h7z"/><circle cx="7.5" cy="8.5" r="1"/>'
+            };
+            document.getElementById('guideIcon').innerHTML = '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + (P[st.img] || P.home) + '</svg>';
             document.getElementById('guideStep').textContent = `ნაბიჯი ${guideIdx + 1} / ${GUIDE_STEPS.length}`;
             document.getElementById('guideTitle').textContent = st.t;
             const gt = document.getElementById('guideText');
@@ -4008,7 +4014,6 @@ const defaultCategories = [
             const m = document.getElementById('guideModal');
             m.classList.add('hidden'); m.classList.remove('flex');
             if (document.getElementById('guideOff').checked) lsSet('avma_guide_off', '1');
-            document.getElementById('guideImg').removeAttribute('src');
         }
         function guideGo(d) {
             const n = guideIdx + d;

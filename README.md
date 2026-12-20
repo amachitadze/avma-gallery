@@ -2,8 +2,8 @@
 
 ლოკალური ფოტო/ვიდეო გალერეის მენეჯერი ბრაუზერში. **ღია კოდის პროექტია.** ფაილები არსად იტვირთება. წაშლისას ფაილი არ იკარგება: ის საქაღალდეში სპეციალურ სანაგვე საქაღალდეში (`.AvmaDrive-Trash`) გადადის და სამუდამოდ მხოლოდ იქიდან იშლება. ფაილების გადარქმევა და სხვა საქაღალდეში გადატანაც შეიძლება (დისკზეც გადაინაცვლებს). რუკას ინტერნეტი სჭირდება, დანარჩენი აპი სრულად ლოკალურია.
 
-- ონლაინ ვერსია (Vercel): https://localgallery.vercel.app/
-- ონლაინ ვერსია (GitHub Pages): https://amachitadze.github.io/avma-gallery/
+- საიტი: https://gallery.avma.ge/
+- ონლაინ ვერსია: https://gallery.avma.ge/web/
 - კოდი: https://github.com/amachitadze/avma-gallery
 
 ## ვარიანტი 0. კომპიუტერის პროგრამა (Windows)
@@ -18,7 +18,7 @@ irm https://raw.githubusercontent.com/amachitadze/avma-gallery/main/install.ps1 
 **ახალი ვერსიის გამოშვება:** `package.json`-ში გაზარდე `version`, შემდეგ `git tag v1.0.0 && git push origin v1.0.0`. GitHub Actions ააგებს ინსტალერს და Release-ში ატვირთავს. ლოკალურად გასაშვებად: `npm install && npm start`.
 
 ## ვარიანტი 1. გამოყენება ონლაინ (ყველაზე მარტივი)
-1. გახსენი https://localgallery.vercel.app/ (ან https://amachitadze.github.io/avma-gallery/) **Chrome-ში ან Edge-ში** (კომპიუტერზე).
+1. გახსენი https://gallery.avma.ge/web/ **Chrome-ში ან Edge-ში** (კომპიუტერზე).
 2. დააჭირე **„საქაღალდის არჩევა“** და აირჩიე საქაღალდე ფოტოებით.
 3. ბრაუზერი ითხოვს წვდომას. დაეთანხმე („Allow“ / „View files“).
 4. სურვილისამებრ დააჭირე ზედა მარჯვენა ინსტალაციის ღილაკს (⬇), რომ აპი ცალკე ფანჯარად გახსნა.
@@ -97,4 +97,4 @@ AvmaDrive.bat           ლოკალური გაშვება Windows-�
 
 
 ## ლენდინგ გვერდი
-`landing/` საქაღალდე დამოუკიდებელი გვერდია (HTML და ფონტები), რომელიც ნებისმიერ დომენზე შეგიძლია განათავსო. აპის მისამართი იცვლება `landing/index.html`-ში, ერთ ადგილას (`APP_URL`). ამ რეპოზიტორიიდან გვერდი ხელმისაწვდომია აქაც: https://amachitadze.github.io/avma-gallery/landing/
+`landing/` საქაღალდე დამოუკიდებელი გვერდია (HTML და ფონტები), რომელიც ნებისმიერ დომენზე შეგიძლია განათავსო. აპის მისამართი იცვლება `landing/index.html`-ში, ერთ ადგილას (`APP_URL`). საიტი აიგება `node scripts/build-site.js` ბრძანებით: მთავარი გვერდი არის `gallery.avma.ge`, ონლაინ აპი `gallery.avma.ge/web`
