@@ -20,7 +20,8 @@ New-Item -ItemType Directory -Force -Path $dir | Out-Null
 # 1. Launcher (it also downloads and updates the app)
 Invoke-WebRequest "https://raw.githubusercontent.com/$repo/main/launcher.ps1" -OutFile $launcher -UseBasicParsing
 Write-Host 'Downloading the app...'
-& $launcher -Force -NoLaunch
+& "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File $launcher -Force -NoLaunch
+if ($LASTEXITCODE -ne 0) { throw "The app download failed. Check the internet connection and run the command again." }
 $browser = (Get-Content (Join-Path $dir 'browser.txt') -ErrorAction SilentlyContinue -Raw)
 if (-not $browser) { throw 'Microsoft Edge or Google Chrome was not found. Please install one of them and run this command again.' }
 $browser = $browser.Trim()
