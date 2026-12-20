@@ -4,14 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>AvmaDrive</title>
-    <meta name="theme-color" content="#4f46e5">
-        <link rel="stylesheet" href="assets/css/inter.css?v=12">
-    <link rel="stylesheet" href="assets/css/fontawesome.css?v=12">
-    <link rel="stylesheet" href="assets/css/tailwind.css?v=12">
+    <meta name="theme-color" content="#f5f5f7">
+        <link rel="stylesheet" href="assets/css/inter.css?v=13">
+    <link rel="stylesheet" href="assets/css/fontawesome.css?v=13">
+    <link rel="stylesheet" href="assets/css/tailwind.css?v=13">
+    <link rel="stylesheet" href="assets/css/theme.css?v=13">
     <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
     <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        
         .sel-box { opacity: 0; transition: opacity .15s; }
         .sel-card:hover .sel-box, body.sel-active .sel-box, .sel-box.is-on { opacity: 1; }
         /* touch screens: tick boxes appear only while selecting (long-press a tile), star only when set */
@@ -30,11 +31,11 @@
         @media (max-width: 767px) { #galleryTools { display: none !important; } }
         html, body { height: 100%; }
         @supports (height: 100dvh) { html, body { height: 100dvh; } }
-        .set-sec { font-size: .6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: #94a3b8; padding: 1rem .75rem .25rem; }
+        .set-sec { font-size: .6875rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: #8e8e93; padding: 1rem .75rem .25rem; }
         .set-row { display: flex; align-items: center; gap: .75rem; width: 100%; padding: .55rem .75rem; border-radius: .75rem; text-align: left; cursor: pointer; transition: background .15s; }
         .set-row.hidden { display: none; }
         .set-row:hover { background: rgba(148,163,184,.14); }
-        .set-row .ic { width: 2rem; height: 2rem; border-radius: .625rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(99,102,241,.12); color: #6366f1; font-size: .8rem; }
+        .set-row .ic { width: 2rem; height: 2rem; border-radius: .625rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(120,120,128,.14); color: #6e6e73; font-size: .8rem; }
         .set-row .tt { font-size: .875rem; font-weight: 500; }
         .set-row .ds { font-size: .75rem; opacity: .6; }
         #galleryModal .ss-chrome { transition: opacity .4s; }
@@ -90,26 +91,30 @@
             <div>
                 <div class="sb-hide text-[11px] font-semibold uppercase tracking-wider text-slate-400 px-3 mb-2">მთავარი</div>
                 <div class="space-y-1">
-                    <a href="#" data-tip="ყველა ფოლდერი" onclick="filterCategory('all', event)" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium bg-indigo-50 text-indigo-600 dark:bg-indigo-950/55 dark:text-indigo-400 transition">
+                    <a href="#" data-tip="ყველა საქაღალდე" onclick="filterCategory('all', event)" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium bg-indigo-50 text-indigo-600 dark:bg-indigo-950/55 dark:text-indigo-400 transition">
                         <i class="fa-solid fa-folder-open w-5"></i>
-                        <span>ყველა ფოლდერი</span>
+                        <span>ყველა საქაღალდე</span>
                     </a>
                     <a href="#" id="favNavLink" data-tip="ფავორიტები" onclick="showFavorites(event)" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                        <i class="fa-solid fa-star w-5 text-amber-400"></i>
+                        <i class="fa-solid fa-star w-5 text-slate-400"></i>
                         <span class="flex-1">ფავორიტები</span>
                         <span id="favNavCount" class="sb-hide text-[11px] text-slate-400">0</span>
                     </a>
                     <a href="#" data-tip="დროის ხაზი" onclick="openTimeline();return false" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                        <i class="fa-solid fa-timeline w-5 text-sky-500"></i>
+                        <i class="fa-solid fa-timeline w-5 text-slate-400"></i>
                         <span class="flex-1">დროის ხაზი</span>
                     </a>
                     <a href="#" data-tip="რუკა" onclick="openMap();return false" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                        <i class="fa-solid fa-map-location-dot w-5 text-emerald-500"></i>
+                        <i class="fa-solid fa-map-location-dot w-5 text-slate-400"></i>
                         <span class="flex-1">რუკა</span>
                     </a>
                     <a href="#" data-tip="მსგავსი ფოტოები" onclick="openSimilar();return false" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-                        <i class="fa-solid fa-layer-group w-5 text-violet-500"></i>
+                        <i class="fa-solid fa-layer-group w-5 text-slate-400"></i>
                         <span class="flex-1">მსგავსი ფოტოები</span>
+                    </a>
+                    <a href="#" data-tip="სანაგვე" onclick="openTrash();return false" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-trash-can w-5 text-slate-400"></i>
+                        <span class="flex-1">სანაგვე</span>
                     </a>
                 </div>
             </div>
@@ -246,7 +251,9 @@
         <button type="button" onclick="albumAddSelected()" title="ალბომში დამატება" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 transition cursor-pointer whitespace-nowrap"><i class="fa-solid fa-book-open sm:mr-1.5 text-pink-400"></i><span class="hidden sm:inline">ალბომში</span></button>
         <button type="button" onclick="openExport()" title="ექსპორტი: ZIP ან PDF კოლაჟი" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 transition cursor-pointer whitespace-nowrap"><i class="fa-solid fa-file-export sm:mr-1.5 text-emerald-400"></i><span class="hidden sm:inline">ექსპორტი</span></button>
         <div class="w-px h-5 bg-white/15"></div>
-        <button type="button" onclick="deleteSelected()" title="ბიბლიოთეკიდან წაშლა (Delete). დისკზე ფაილები არ იშლება" class="px-3 py-2 rounded-xl text-xs font-medium text-rose-300 hover:bg-white/10 transition cursor-pointer whitespace-nowrap"><i class="fa-solid fa-trash-can mr-1.5"></i><span class="hidden sm:inline">წაშლა</span></button>
+        <button type="button" id="selRename" onclick="renameSelected()" title="გადარქმევა (F2)" class="hidden px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium hover:bg-white/10 transition cursor-pointer whitespace-nowrap"><i class="fa-solid fa-pen sm:mr-1.5"></i><span class="hidden xl:inline">გადარქმევა</span></button>
+        <button type="button" onclick="trashSelected()" title="სანაგვეში გადატანა (Delete). ფაილი დისკზე რჩება და სანაგვედან აღდგება" class="px-3 py-2 rounded-xl text-xs font-medium text-rose-300 hover:bg-white/10 transition cursor-pointer whitespace-nowrap"><i class="fa-solid fa-trash-can mr-1.5"></i><span class="hidden sm:inline">სანაგვეში</span></button>
+        <button type="button" onclick="deleteSelected()" title="ბიბლიოთეკიდან ამოღება. ფაილი დისკზე რჩება თავის ადგილას" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:bg-white/10 transition cursor-pointer whitespace-nowrap"><i class="fa-solid fa-eye-slash sm:mr-1.5"></i><span class="hidden xl:inline">ამოღება</span></button>
         <div class="w-px h-5 bg-white/15"></div>
         <button type="button" onclick="clearSelection()" title="მონიშვნის გაუქმება (Esc)" class="w-9 h-9 rounded-xl text-slate-300 hover:bg-white/10 transition cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
     </div>
@@ -337,9 +344,9 @@
 
             <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
                 <input type="file" id="folderImportInput" webkitdirectory directory multiple class="hidden" onchange="handleFolderImport(event)">
-                <button onclick="startFolderImport()" title="აირჩიეთ რეალური ფოლდერი კომპიუტერიდან" class="flex items-center justify-center bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-600 dark:text-indigo-300 w-9 h-9 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-xl text-sm font-medium transition cursor-pointer">
+                <button onclick="startFolderImport()" title="აირჩიე საქაღალდე კომპიუტერიდან" class="flex items-center justify-center bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-600 dark:text-indigo-300 w-9 h-9 sm:w-auto sm:h-auto sm:px-3.5 sm:py-2 rounded-xl text-sm font-medium transition cursor-pointer">
                     <i class="fa-solid fa-folder-tree text-xs"></i>
-                    <span class="hidden sm:inline sm:ml-2">ფოლდერის სკანირება</span>
+                    <span class="hidden sm:inline sm:ml-2">საქაღალდის არჩევა</span>
                 </button>
                 <button onclick="openModal()" title="საქაღალდის დამატება" class="flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white w-9 h-9 sm:w-auto sm:h-auto sm:px-4 sm:py-2 rounded-xl text-sm font-medium transition active:scale-95 cursor-pointer">
                     <i class="fa-solid fa-plus text-xs"></i>
@@ -363,7 +370,7 @@
                     <h1 id="sectionTitle" class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white break-words">ყველა საქაღალდე</h1>
                     <button type="button" id="refreshAllBtn" onclick="refreshAll()" title="ყველა საქაღალდის განახლება დისკიდან" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold text-indigo-600 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition cursor-pointer"><i class="fa-solid fa-rotate"></i><span>ყველას განახლება</span></button>
                     </div>
-                    <p id="sectionDesc" class="text-sm text-slate-500 dark:text-slate-400 mt-1">თქვენი ლოკალური ფოლდერების არქივი და ჰიერარქიული მედია კონტენტი.</p>
+                    <p id="sectionDesc" class="text-sm text-slate-500 dark:text-slate-400 mt-1">შენი საქაღალდეები კომპიუტერიდან: ფოტოები და ვიდეოები ერთ ადგილას.</p>
                 </div>
                 
                 <div class="flex items-center gap-2 flex-wrap justify-end">
@@ -393,7 +400,7 @@
                     <i class="fa-solid fa-folder-open"></i>
                 </div>
                 <h3 class="text-base font-semibold text-slate-700 dark:text-slate-300">საქაღალდეები ვერ მოიძებნა</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">დაამატეთ ახალი საქაღალდე ან გამოიყენეთ ფოლდერის სკანირება.</p>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">დაამატე საქაღალდე: დააჭირე „საქაღალდის არჩევა“.</p>
             </div>
         </main>
     </div>
@@ -500,6 +507,9 @@
                 <button id="galleryFavBtn" onclick="toggleFavCurrent()" data-gtip="ფავორიტი" data-gkeys="S" data-gpos="below" class="w-9 h-9 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-medium transition cursor-pointer flex items-center justify-center sm:space-x-1.5">
                     <i class="fa-solid fa-star"></i> <span class="hidden sm:inline">ფავორიტი</span>
                 </button>
+                <button id="galleryTrashBtn" onclick="trashCurrent()" data-gtip="სანაგვეში გადატანა" data-gkeys="Del" data-gpos="below" class="w-9 h-9 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-medium transition cursor-pointer flex items-center justify-center sm:space-x-1.5">
+                    <i class="fa-solid fa-trash-can"></i>
+                </button>
                 <button id="slideshowBtn" onclick="toggleSlideshow()" data-gtip="სლაიდშოუ" data-gkeys="P" data-gpos="below" class="w-9 h-9 sm:w-auto sm:h-auto sm:px-3 sm:py-1.5 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-medium transition cursor-pointer flex items-center justify-center sm:space-x-1.5">
                     <i class="fa-solid fa-play"></i> <span class="hidden lg:inline">სლაიდშოუ</span>
                 </button>
@@ -599,11 +609,12 @@
         </div>
     </div>
 
-    <script src="assets/lang/es.js?v=12"></script>
-    <script src="assets/js/i18n.js?v=12"></script>
-    <script src="assets/js/app.js?v=12"></script>
-    <script src="assets/js/extras.js?v=12"></script>
-    <script src="assets/js/features.js?v=12"></script>
-    <script src="assets/js/editor.js?v=12"></script>
+    <script src="assets/lang/es.js?v=13"></script>
+    <script src="assets/js/i18n.js?v=13"></script>
+    <script src="assets/js/app.js?v=13"></script>
+    <script src="assets/js/extras.js?v=13"></script>
+    <script src="assets/js/features.js?v=13"></script>
+    <script src="assets/js/editor.js?v=13"></script>
+    <script src="assets/js/trash.js?v=13"></script>
 </body>
 </html>

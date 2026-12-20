@@ -576,7 +576,7 @@
         SIM.groups = []; SIM.chosen.clear();
         closePanel('simModal');
         persistData(); renderFolders();
-        pushUndo(`ბიბლიოთეკიდან ამოიღო მსგავსი ფოტო: ${total} (დისკზე არ წაშლილა)`, () => {
+        pushUndo(`ბიბლიოთეკიდან ამოიღო მსგავსი ფოტო: ${total} (დისკზე უცვლელია)`, () => {
             removed.forEach(({ f, arr }) => {
                 if (!folders.includes(f)) return;
                 arr.forEach(({ idx, m }) => f.mediaFiles.splice(Math.min(idx, f.mediaFiles.length), 0, m));

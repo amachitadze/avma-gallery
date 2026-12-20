@@ -108,7 +108,7 @@
             row.dataset.tip = `${a.name} · ${n}`;
             row.onclick = (e) => { e.preventDefault(); window.openAlbums(a.id); };
             row.className = 'flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium transition text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800';
-            row.innerHTML = `<div class="flex items-center space-x-3 min-w-0"><i class="fa-solid fa-book-open w-5" style="color:#ec4899"></i><span class="truncate"></span></div><span class="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-xl text-slate-500"></span>`;
+            row.innerHTML = `<div class="flex items-center space-x-3 min-w-0"><i class="fa-solid fa-book-open w-5" style="color:#8e8e93"></i><span class="truncate"></span></div><span class="text-xs bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-xl text-slate-500"></span>`;
             row.querySelector('span.truncate').textContent = a.name;
             row.lastElementChild.textContent = n;
             box.appendChild(row);

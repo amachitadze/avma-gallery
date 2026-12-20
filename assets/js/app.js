@@ -1,7 +1,7 @@
 const defaultCategories = [
-            { id: 'work', name: 'სამუშაო (Work)', icon: 'fa-briefcase', color: '#6366f1' },
-            { id: 'personal', name: 'პირადი (Personal)', icon: 'fa-user', color: '#10b981' },
-            { id: 'media', name: 'ფოტოები / მედია', icon: 'fa-images', color: '#f59e0b' }
+            { id: 'work', name: 'სამუშაო (Work)', icon: 'fa-briefcase', color: '#007aff' },
+            { id: 'personal', name: 'პირადი (Personal)', icon: 'fa-user', color: '#8e8e93' },
+            { id: 'media', name: 'ფოტოები / მედია', icon: 'fa-images', color: '#ff9f0a' }
         ];
 
         let defaultInitialFolders = [
@@ -147,7 +147,10 @@ const defaultCategories = [
             categories = (state.categories && state.categories.length) ? state.categories : defaultCategories.map(c => ({ ...c }));
             folders = (state.folders && state.folders.length) ? state.folders : defaultInitialFolders;
             albums = Array.isArray(state.albums) ? state.albums : (function () { try { return JSON.parse(localStorage.getItem('avma_drive_albums')) || []; } catch (e) { return []; } })();
-            categories.forEach((c, i) => { if (!c.color) c.color = ['#6366f1', '#10b981', '#f59e0b', '#0ea5e9', '#f43f5e', '#8b5cf6'][i % 6]; });
+            categories.forEach((c, i) => { if (!c.color) c.color = ['#007aff', '#8e8e93', '#ff9f0a', '#5ac8fa', '#ff453a', '#af52de'][i % 6]; });
+            // older, louder category colors -> the calmer palette (only the former preset colors; custom colors stay)
+            const OLD_COLORS = { '#6366f1': '#007aff', '#10b981': '#8e8e93', '#f59e0b': '#ff9f0a', '#0ea5e9': '#5ac8fa', '#f43f5e': '#ff453a', '#8b5cf6': '#af52de', '#14b8a6': '#34c759', '#f97316': '#ff9f0a', '#ec4899': '#ff375f', '#64748b': '#8e8e93' };
+            categories.forEach(c => { const n = c.color && OLD_COLORS[String(c.color).toLowerCase()]; if (n) c.color = n; });
             // hidden Android files imported earlier (.trashed-*, .pending-*) are dropped
             const dirty = [];
             folders.forEach(f => {
@@ -206,7 +209,7 @@ const defaultCategories = [
             const h = rootHandles.get(rootId);
             if (!h) return Promise.resolve(false);
             try {
-                return h.requestPermission({ mode: 'read' }).then(r => r === 'granted').catch(() => false);
+                return h.requestPermission({ mode: 'readwrite' }).then(r => r === 'granted').catch(() => false);
             } catch (e) { return Promise.resolve(false); }
         }
         function ensureAccessFor(folderId) {
@@ -526,7 +529,7 @@ const defaultCategories = [
         // Opens the picker inside the already-known gallery root, so the user picks sub-folders directly
         async function pickDir() {
             const known = [...rootHandles.values()].pop();
-            const base = { mode: 'read' };
+            const base = { mode: 'readwrite' };
             try {
                 return await window.showDirectoryPicker(known ? { ...base, startIn: known } : { ...base, id: 'avma-gallery' });
             } catch (e) {
@@ -592,7 +595,7 @@ const defaultCategories = [
             if (old === false) return;
             try {
                 await runImport(rootName, entries, null, old);
-                toast('ეს ბრაუზერი ფოლდერზე მუდმივ წვდომას ვერ ინახავს — გამოიყენეთ Chrome ან Edge', 6000);
+                toast('ეს ბრაუზერი საქაღალდეზე მუდმივ წვდომას ვერ ინახავს — გამოიყენე Chrome ან Edge', 6000);
             } catch (e) {
                 console.error(e);
                 toast('იმპორტი ვერ მოხერხდა: ' + (e.message || e.name));
@@ -907,7 +910,7 @@ const defaultCategories = [
                 return;
             }
             t.innerText = 'ყველა საქაღალდე';
-            d.innerText = 'თქვენი ლოკალური ფოლდერების არქივი და ჰიერარქიული მედია კონტენტი.';
+            d.innerText = 'შენი საქაღალდეები კომპიუტერიდან: ფოტოები და ვიდეოები ერთ ადგილას.';
         }
 
         function resolveCatIds(val) {
@@ -1228,7 +1231,7 @@ const defaultCategories = [
                 const y0 = h / 2 - ((shown.length - 1) * lh) / 2;
                 body = shown.map((ln, i) => `<text x="${w / 2}" y="${y0 + i * lh}" dy=".35em" text-anchor="middle" fill="#fff" font-family="${font}" font-size="${fs}" font-weight="600">${esc2(ln)}</text>`).join('');
             }
-            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/>${body}</svg>`;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a1a1a6"/><stop offset="1" stop-color="#636366"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/>${body}</svg>`;
             return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg).replace(/'/g, '%27');
         }
 
@@ -1529,7 +1532,7 @@ const defaultCategories = [
             currentSearchQuery = '';
             if (folderId === null) {
                 document.getElementById('sectionTitle').innerText = 'ყველა საქაღალდე';
-                document.getElementById('sectionDesc').innerText = 'თქვენი ლოკალური ფოლდერების არქივი და ჰიერარქიული მედია კონტენტი.';
+                document.getElementById('sectionDesc').innerText = 'შენი საქაღალდეები კომპიუტერიდან: ფოტოები და ვიდეოები ერთ ადგილას.';
             }
             renderFolders();
         }
@@ -1716,7 +1719,7 @@ const defaultCategories = [
                     closeModal();
                     try {
                         await runImport(pick.name, pick.entries, pick.handle, old, { name, link, image, category, parentId });
-                        if (!pick.handle) toast('ეს ბრაუზერი ფოლდერზე მუდმივ წვდომას ვერ ინახავს — გამოიყენეთ Chrome ან Edge', 6000);
+                        if (!pick.handle) toast('ეს ბრაუზერი საქაღალდეზე მუდმივ წვდომას ვერ ინახავს — გამოიყენე Chrome ან Edge', 6000);
                     } catch (err) {
                         console.error(err);
                         toast('იმპორტი ვერ მოხერხდა: ' + (err.message || err.name));
@@ -1797,8 +1800,8 @@ const defaultCategories = [
         /* ---------- Undo ---------- */
         const undoStack = [];
         let undoHideT = null;
-        function pushUndo(label, undo, commit) {
-            const e = { label, undo, commit };
+        function pushUndo(label, undo, commit, doneMsg) {
+            const e = { label, undo, commit, doneMsg };
             e.t = setTimeout(() => finishUndo(e), 120000);
             undoStack.push(e);
             showUndoToast(e);
@@ -1836,17 +1839,19 @@ const defaultCategories = [
             try { e.undo(); } catch (err) { console.warn(err); }
             await persistData();
             renderFolders();
-            toast('დაბრუნდა: ' + e.label, 2500);
+            if (e.doneMsg !== '') toast(e.doneMsg || ('დაბრუნდა: ' + e.label), 2500);
         }
         document.addEventListener('keydown', (e) => {
             const tag = (e.target && e.target.tagName) || '';
             if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
-            const anyModal = [...document.querySelectorAll('.fixed.inset-0')].some(m => !m.classList.contains('hidden') && m.id !== 'galleryModal' && getComputedStyle(m).display !== 'none') || !document.getElementById('galleryModal').classList.contains('hidden');
+            const anyModal = [...document.querySelectorAll('.fixed.inset-0')].some(m => !m.classList.contains('hidden') && m.id !== 'galleryModal' && getComputedStyle(m).display !== 'none') || !!document.querySelector('.tr-ov') ||!document.getElementById('galleryModal').classList.contains('hidden');
             if ((e.ctrlKey || e.metaKey) && !e.shiftKey && e.code === 'KeyZ') {
                 if (anyModal || !undoStack.length) return;
                 e.preventDefault(); undoLast();
             } else if (e.key === 'Delete' && !e.ctrlKey && !e.metaKey && !e.altKey && selected.size && !anyModal) {
-                e.preventDefault(); deleteSelected();
+                e.preventDefault(); trashSelected();
+            } else if (e.key === 'F2' && selected.size === 1 && !anyModal) {
+                e.preventDefault(); renameSelected();
             }
         });
 
@@ -1885,7 +1890,7 @@ const defaultCategories = [
             clearSelection();
             persistData();
             renderFolders();
-            pushUndo(`ბიბლიოთეკიდან წაიშალა: ${total} ფაილი (დისკზე არ წაშლილა)`, () => {
+            pushUndo(`ბიბლიოთეკიდან ამოღებულია: ${total} ფაილი (დისკზე უცვლელია)`, () => {
                 removed.forEach(({ f, arr }) => {
                     if (!folders.includes(f)) return;
                     arr.forEach(({ idx, m }) => f.mediaFiles.splice(Math.min(idx, f.mediaFiles.length), 0, m));
@@ -1894,7 +1899,7 @@ const defaultCategories = [
             });
         }
 
-        const CAT_COLORS = ['#6366f1', '#0ea5e9', '#14b8a6', '#10b981', '#f59e0b', '#f97316', '#f43f5e', '#ec4899', '#8b5cf6', '#64748b'];
+        const CAT_COLORS = ['#007aff', '#5ac8fa', '#34c759', '#ff9f0a', '#ff453a', '#af52de', '#ff375f', '#8e8e93'];
         let newCatColor = CAT_COLORS[0];
 
         function renderCatColorPicker() {
@@ -1959,7 +1964,7 @@ const defaultCategories = [
                 row.className = "flex items-center justify-between px-3 py-2 rounded-xl text-sm " + (cat.id === editingCatId ? 'bg-indigo-50 dark:bg-indigo-950/40 ring-1 ring-indigo-300 dark:ring-indigo-800' : 'bg-slate-50 dark:bg-slate-800');
                 row.innerHTML = `
                     <span class="flex items-center gap-2.5 min-w-0">
-                        <i class="fa-solid fa-folder" style="color:${cat.color || '#64748b'}"></i>
+                        <i class="fa-solid fa-folder" style="color:${cat.color || '#8e8e93'}"></i>
                         <span class="font-medium text-slate-800 dark:text-slate-200 truncate">${esc(cat.name)}</span>
                     </span>
                     <span class="flex items-center gap-3 flex-shrink-0">
@@ -2028,6 +2033,8 @@ const defaultCategories = [
             observeLazy(document.getElementById('thumbnailStrip'));
             updateGalleryFavBtn();
             noteRefresh(true);
+            const tb = document.getElementById('galleryTrashBtn');
+            if (tb) { const c = currentGalleryItem(); tb.classList.toggle('hidden', !(c && c.item.local)); }
         }
 
         function _renderGalleryViewerInner() {
@@ -2297,7 +2304,7 @@ const defaultCategories = [
             if (!f || !f.rootId) return;
             if (!FSA) { toast('დაკავშირება მხოლოდ Chrome ან Edge-შია შესაძლებელი'); return; }
             let h;
-            try { h = await window.showDirectoryPicker({ id: 'avma-gallery', mode: 'read' }); }
+            try { h = await window.showDirectoryPicker({ id: 'avma-gallery', mode: 'readwrite' }); }
             catch (e) { return; }
             rootHandles.set(f.rootId, h);
             accessGranted.add(f.rootId);
@@ -2311,7 +2318,7 @@ const defaultCategories = [
 
         async function relinkAllFromParent() {
             let h;
-            try { h = await window.showDirectoryPicker({ id: 'avma-gallery', mode: 'read' }); } catch (e) { return; }
+            try { h = await window.showDirectoryPicker({ id: 'avma-gallery', mode: 'readwrite' }); } catch (e) { return; }
             const ids = [...new Set(folders.filter(f => f.rootId && !rootHandles.has(f.rootId)).map(f => f.rootId))];
             let linked = 0;
             for (const id of ids) {
@@ -2518,7 +2525,7 @@ const defaultCategories = [
                 buttons.forEach(b => {
                     const el = document.createElement('button');
                     el.type = 'button';
-                    el.className = b.primary ? 'px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium transition cursor-pointer' : 'px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer';
+                    el.className = b.danger ? 'px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-medium transition cursor-pointer' : b.primary ? 'px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-medium transition cursor-pointer' :'px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer';
                     el.textContent = b.label;
                     el.onclick = () => { ov.remove(); resolve(b.value); };
                     row.appendChild(el);
@@ -2838,6 +2845,8 @@ const defaultCategories = [
             bar.classList.toggle('hidden', n === 0);
             bar.classList.toggle('flex', n > 0);
             document.getElementById('selCount').textContent = `${n} მონიშნული`;
+            const rb = document.getElementById('selRename');
+            if (rb) rb.classList.toggle('hidden', n !== 1);
         }
         function clearSelection() { selected.clear(); selAnchor = null; refreshSelectionUi(); }
         function selectAllVisible() {
@@ -3793,6 +3802,11 @@ const defaultCategories = [
             add('fa-book-open', 'ალბომში დამატება…', () => window.albumAddItems && window.albumAddItems([{ f: folder, m: item }]));
             if (item.local) add('fa-floppy-disk', 'ასლის შენახვა…', fileActions.saveCopy);
             add('fa-share-nodes', 'გაზიარება…', fileActions.share);
+            if (item.local && window.renameCurrent) {
+                const sep = document.createElement('div'); sep.className = 'border-t border-white/10 my-1'; menu.appendChild(sep);
+                add('fa-pen', 'გადარქმევა (F2)', renameCurrent);
+                add('fa-trash-can', 'სანაგვეში გადატანა (Delete)', trashCurrent);
+            }
 
             const r = document.getElementById('galleryItemTitle').getBoundingClientRect();
             menu.classList.remove('hidden');
@@ -3809,7 +3823,7 @@ const defaultCategories = [
         document.addEventListener('keydown', (e) => {
             const gm = document.getElementById('galleryModal');
             if (!gm || gm.classList.contains('hidden')) return;
-            if (document.getElementById('editModal') || document.getElementById('albPick')) return;      // photo editor / album picker own the keyboard
+            if (document.getElementById('editModal') || document.getElementById('albPick') || document.getElementById('trRename') || document.getElementById('trashModal')) return;      // photo editor / album picker / rename and trash windows own the keyboard
             const tagOpen = !document.getElementById('tagModal').classList.contains('hidden');
             if (e.key === 'Escape') {
                 e.preventDefault();
@@ -3837,6 +3851,8 @@ const defaultCategories = [
             else if (gz.el && (e.key === '-' || e.key === '_' || e.code === 'NumpadSubtract')) { e.preventDefault(); gzStep(-1); }
             else if (e.code === 'KeyS') { e.preventDefault(); toggleFavCurrent(); }
             else if (e.code === 'KeyN') { e.preventDefault(); noteBtnClick(); }
+            else if (e.key === 'Delete' && window.trashCurrent && currentGalleryItem() && currentGalleryItem().item.local) { e.preventDefault(); trashCurrent(); }
+            else if (e.key === 'F2' && window.renameCurrent && currentGalleryItem() && currentGalleryItem().item.local) { e.preventDefault(); renameCurrent(); }
             else if (gz.el && (e.code === 'Digit0' || e.code === 'Numpad0')) { e.preventDefault(); gzFitView(); }
             else if (gz.el && (e.code === 'Digit1' || e.code === 'Numpad1')) { e.preventDefault(); gzActual(); }
             else if (gz.el && e.code === 'KeyR') { e.preventDefault(); gzRotate(e.shiftKey ? -1 : 1); }
@@ -3854,7 +3870,7 @@ const defaultCategories = [
             const c = document.createElement('canvas'); c.width = c.height = size;
             const g = c.getContext('2d');
             const r = size * 0.22;
-            g.fillStyle = '#4f46e5';
+            g.fillStyle = '#007aff';
             g.beginPath(); g.moveTo(r, 0); g.arcTo(size, 0, size, size, r); g.arcTo(size, size, 0, size, r); g.arcTo(0, size, 0, 0, r); g.arcTo(0, 0, size, 0, r); g.fill();
             g.fillStyle = '#fff';
             const w = size * 0.56, h = size * 0.40, x = (size - w) / 2, y = size * 0.34, t = size * 0.08;
@@ -3877,7 +3893,7 @@ const defaultCategories = [
                     const manifest = {
                         name: 'AvmaDrive', short_name: 'AvmaDrive', lang: 'ka',
                         start_url: location.href.split('#')[0], scope: location.href.split('#')[0].replace(/[^/]*$/, ''),
-                        display: 'standalone', background_color: '#0f172a', theme_color: '#4f46e5',
+                        display: 'standalone', background_color: '#ffffff', theme_color: '#f5f5f7',
                         icons: [{ src: makeAppIcon(192), sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: makeAppIcon(512), sizes: '512x512', type: 'image/png', purpose: 'any' }]
                     };
                     link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
@@ -3971,7 +3987,7 @@ const defaultCategories = [
            Built-in guide (first visit + "როგორ გამოვიყენო?" button)
            ==================================================================== */
         const GUIDE_IMGS = {"home": "assets/guide/home.webp", "folder": "assets/guide/folder.webp", "select": "assets/guide/select.webp", "search": "assets/guide/search.webp", "gallery": "assets/guide/gallery.webp", "install": "assets/guide/install.webp", "data": "assets/guide/data.webp"};
-        const GUIDE_STEPS = [{"img": "home", "t": "კეთილი იყოს შენი მობრძანება AvmaDrive-ში", "b": "ეს არის შენი კომპიუტერის ფოტოებისა და ვიდეოების ორგანიზატორი ბრაუზერში. ფაილები არსად იტვირთება და დისკიდან არ გადაადგილდება, აპი მხოლოდ კითხულობს მათ."}, {"img": "folder", "t": "დაამატე საქაღალდე", "b": "დააჭირე „ფოლდერის სკანირებას“ და აირჩიე საქაღალდე. ქვესაქაღალდეები თავისით შემოვა. როცა დისკზე ცვლილებაა, დააჭირე „განახლებას“: ახალი ფაილები დაემატება, ტეგები დარჩება."}, {"img": "folder", "t": "მოაწესრიგე", "b": "კატეგორიები ფერადი ჯგუფებია საქაღალდეებისთვის. ტეგებით ნიშნავ ფაილებს, მაგალითად ადამიანების სახელებით. ★-ით ნიშნავ ფავორიტებს, ყველა ფავორიტი ერთ სიაშია მარცხენა მენიუში."}, {"img": "select", "t": "მონიშნე და მართე", "b": "მონიშნე რამდენიმე ფაილი (Shift-ით დიაპაზონი) და ქვედა პანელიდან დაამატე ან მოხსენი ტეგი. „წაშლა“ ფაილს მხოლოდ ბიბლიოთეკიდან ხსნის, დისკზე არაფერი იშლება. შეცდომა? დააჭირე Ctrl+Z."}, {"img": "search", "t": "იპოვე წამებში", "b": "ძიების ველში აკრიფე სიტყვა და იპოვის ფაილს, საქაღალდეს ან ტეგს. დასაზუსტებლად გამოიყენე tag:ზღვა, folder:ზაფხული, type:video, is:fav ან გახსენი ფილტრის პანელი."}, {"img": "gallery", "t": "უყურე კომფორტულად", "b": "ისრებით გადადიხარ წინა და შემდეგ ფაილზე, მაუსის ბორბლით ზუმავ, F არის სრული ეკრანი, R შემობრუნება, S ფავორიტი. სათაურზე დაჭერა ფაილის მენიუს ხსნის, „ქავერად“ კი საქაღალდეს ქავერს უცვლის."}, {"img": "install", "t": "დააინსტალირე აპად", "b": "Chrome-სა ან Edge-ში დააჭირე ბარათზე „დაინსტალირება“ ან ზედა მარჯვენა ხატულას. აპი ცალკე ფანჯარაში გაიხსნება, მისამართის ზოლის გარეშე, და ინტერნეტის გარეშეც იმუშავებს."}, {"img": "data", "t": "დაიცავი მონაცემები", "b": "ტეგები და კატეგორიები ინახება შენს ბრაუზერში. ჩართე „ავტო-ბექაპი“ ან გააკეთე ექსპორტი, რომ ბრაუზერის გასუფთავებამ არაფერი წაგართვას. უკეთ მუშაობს Chrome-სა და Edge-ში."}, {"img": "home", "t": "ღია კოდი და ლოკალური გაშვება", "b": "AvmaDrive ღია კოდის პროექტია. კოდი, ინსტრუქცია და ჩამოსატვირთი ვერსია GitHub-ზეა. კომპიუტერზე გასაშვებად ჩამოტვირთე საქაღალდე და Windows-ზე გახსენი AvmaDrive.bat (ან საქაღალდეში გაუშვი python3 -m http.server 8765 და გახსენი localhost:8765).", "link": "https://github.com/amachitadze/avma-gallery"}];
+        const GUIDE_STEPS = [{"img": "home", "t": "კეთილი იყოს შენი მობრძანება AvmaDrive-ში", "b": "ეს არის შენი კომპიუტერის ფოტოებისა და ვიდეოების ორგანიზატორი. ფაილები არსად იტვირთება და ინტერნეტი არ სჭირდება. შენს ფაილებს აპი მხოლოდ შენი ბრძანებით ცვლის: გადარქმევა და სანაგვეში გადატანა."}, {"img": "folder", "t": "დაამატე საქაღალდე", "b": "დააჭირე „საქაღალდის არჩევას“ და აირჩიე საქაღალდე. ქვესაქაღალდეები თავისით შემოვა. როცა დისკზე ცვლილებაა, დააჭირე „განახლებას“: ახალი ფაილები დაემატება, ტეგები დარჩება."}, {"img": "folder", "t": "მოაწესრიგე", "b": "კატეგორიები ფერადი ჯგუფებია საქაღალდეებისთვის. ტეგებით ნიშნავ ფაილებს, მაგალითად ადამიანების სახელებით. ★-ით ნიშნავ ფავორიტებს, ყველა ფავორიტი ერთ სიაშია მარცხენა მენიუში."}, {"img": "select", "t": "მონიშნე და მართე", "b": "მონიშნე რამდენიმე ფაილი (Shift-ით დიაპაზონი) და ქვედა პანელიდან დაამატე ან მოხსენი ტეგი. „სანაგვეში“ (ან Delete) ფაილს სანაგვეში გადააქვს, არაფერი იკარგება: Ctrl+Z ან მენიუს „სანაგვე“ დაგიბრუნებს. სამუდამოდ ფაილი მხოლოდ სანაგვედან იშლება. „ამოღება“ ფაილს მხოლოდ ბიბლიოთეკიდან ხსნის და დისკზე არაფერს ცვლის."}, {"img": "search", "t": "იპოვე წამებში", "b": "ძიების ველში აკრიფე სიტყვა და იპოვის ფაილს, საქაღალდეს ან ტეგს. დასაზუსტებლად გამოიყენე tag:ზღვა, folder:ზაფხული, type:video, is:fav ან გახსენი ფილტრის პანელი."}, {"img": "gallery", "t": "უყურე კომფორტულად", "b": "ისრებით გადადიხარ წინა და შემდეგ ფაილზე, მაუსის ბორბლით ზუმავ, F არის სრული ეკრანი, R შემობრუნება, S ფავორიტი, F2 გადარქმევა. სათაურზე დაჭერა ფაილის მენიუს ხსნის, „ქავერად“ კი საქაღალდეს ქავერს უცვლის."}, {"img": "install", "t": "დააინსტალირე აპად", "b": "Windows-ზე გახსენი PowerShell და გაუშვი ინსტალაციის ბრძანება GitHub-ის გვერდიდან. აპი კომპიუტერში ჩაიწერება, Start მენიუსა და Desktop-ზე გამოჩნდება და ცალკე ფანჯარაში გაიხსნება, ინტერნეტის გარეშეც იმუშავებს."}, {"img": "data", "t": "დაიცავი მონაცემები", "b": "ტეგები და კატეგორიები ინახება შენს ბრაუზერში. ჩართე „ავტო-ბექაპი“ ან გააკეთე ექსპორტი, რომ ბრაუზერის გასუფთავებამ არაფერი წაგართვას. უკეთ მუშაობს Chrome-სა და Edge-ში."}, {"img": "home", "t": "ღია კოდი და განახლება", "b": "AvmaDrive ღია კოდის პროექტია. კოდი და ინსტალაციის ბრძანება GitHub-ზეა. განახლებისთვის ინსტალაციის ბრძანება ხელახლა გაუშვი.", "link": "https://github.com/amachitadze/avma-gallery"}];
         let guideIdx = 0;
         const guideOpen = () => { const m = document.getElementById('guideModal'); return !!m && !m.classList.contains('hidden'); };
         function guideRender() {

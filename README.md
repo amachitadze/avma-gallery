@@ -1,6 +1,6 @@
 # AvmaDrive
 
-ლოკალური ფოტო/ვიდეო გალერეის მენეჯერი ბრაუზერში. **ღია კოდის პროექტია.** ფაილები არსად იტვირთება და დისკიდან არ გადაადგილდება, აპი მხოლოდ კითხულობს მათ.
+ლოკალური ფოტო/ვიდეო გალერეის მენეჯერი ბრაუზერში. **ღია კოდის პროექტია.** ფაილები არსად იტვირთება. წაშლისას ფაილი არ იკარგება: ის საქაღალდეში ფარულ სანაგვეში (`.AvmaDrive-Trash`) გადადის და სამუდამოდ მხოლოდ იქიდან იშლება. ფაილების გადარქმევაც შეიძლება.
 
 - ონლაინ ვერსია (Vercel): https://localgallery.vercel.app/
 - ონლაინ ვერსია (GitHub Pages): https://amachitadze.github.io/avma-gallery/
@@ -11,13 +11,15 @@ PowerShell-ში გაუშვი:
 ```powershell
 irm https://raw.githubusercontent.com/amachitadze/avma-gallery/main/install.ps1 | iex
 ```
-ან ჩამოტვირთე `AvmaDrive-Setup.exe` [Releases](https://github.com/amachitadze/avma-gallery/releases/latest)-დან. პროგრამა Start მენიუსა და Desktop-ზე გაჩნდება; საქაღალდეებზე წვდომა მუდმივია.
+ბრძანება აპს ამ კომპიუტერში ინახავს (`%LOCALAPPDATA%\AvmaDrive`), ქმნის Start მენიუსა და Desktop-ის ხატულებს და ხსნის მას ცალკე ფანჯარაში Edge-ით ან Chrome-ით. `.exe` არ ინსტალირდება, ამიტომ მუშაობს იქაც, სადაც Windows ხელმოუწერელ პროგრამებს ბლოკავს. განახლებისთვის ბრძანება ხელახლა გაუშვი. წასაშლელად: `%LOCALAPPDATA%\AvmaDrive\Uninstall.ps1`.
+
+`AvmaDrive-Setup.exe` [Releases](https://github.com/amachitadze/avma-gallery/releases/latest)-ში ხელმოუწერელია და Smart App Control-ის მქონე კომპიუტერზე შეიძლება დაიბლოკოს.
 
 **ახალი ვერსიის გამოშვება:** `package.json`-ში გაზარდე `version`, შემდეგ `git tag v1.0.0 && git push origin v1.0.0`. GitHub Actions ააგებს ინსტალერს და Release-ში ატვირთავს. ლოკალურად გასაშვებად: `npm install && npm start`.
 
 ## ვარიანტი 1. გამოყენება ონლაინ (ყველაზე მარტივი)
 1. გახსენი https://localgallery.vercel.app/ (ან https://amachitadze.github.io/avma-gallery/) **Chrome-ში ან Edge-ში** (კომპიუტერზე).
-2. დააჭირე **„ფოლდერის სკანირება“** და აირჩიე საქაღალდე ფოტოებით.
+2. დააჭირე **„საქაღალდის არჩევა“** და აირჩიე საქაღალდე ფოტოებით.
 3. ბრაუზერი ითხოვს წვდომას. დაეთანხმე („Allow“ / „View files“).
 4. სურვილისამებრ დააჭირე ზედა მარჯვენა ინსტალაციის ღილაკს (⬇), რომ აპი ცალკე ფანჯარად გახსნა.
 

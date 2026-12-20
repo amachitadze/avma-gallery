@@ -392,7 +392,7 @@
         D.groups = []; D.chosen.clear();
         closeDupes();
         persistData(); renderFolders();
-        pushUndo(`ბიბლიოთეკიდან ამოიშალა დუბლიკატი: ${total} ფაილი (დისკზე არ წაშლილა)`, () => {
+        pushUndo(`ბიბლიოთეკიდან ამოიშალა დუბლიკატი: ${total} ფაილი (დისკზე უცვლელია)`, () => {
             removed.forEach(({ f, arr }) => {
                 if (!folders.includes(f)) return;
                 arr.forEach(({ idx, m }) => f.mediaFiles.splice(Math.min(idx, f.mediaFiles.length), 0, m));

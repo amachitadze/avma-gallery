@@ -1,0 +1,75 @@
+/* AvmaDrive theme: calm, Apple-like look. Neutral grays, one blue accent, soft red for destructive actions.
+   (The colors of the utility classes themselves live in tailwind.css; this file adds the finishing touches.) */
+:root { --ac: #007aff; --tx: #1d1d1f; --mu: #6e6e73; --ln: rgba(0, 0, 0, .08); --sf: #fff; --bg: #f5f5f7; --rd: #ff3b30; }
+.dark { --ac: #0a84ff; --tx: #f5f5f7; --mu: #98989d; --ln: rgba(255, 255, 255, .13); --sf: #1c1c1e; --bg: #000; --rd: #ff453a; }
+
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', 'Noto Sans Georgian', sans-serif; -webkit-font-smoothing: antialiased; }
+.font-bold { font-weight: 600; }
+:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; }
+
+/* softer depth */
+.shadow-sm { --tw-shadow: 0 1px 2px rgba(0, 0, 0, .04); --tw-shadow-colored: 0 1px 2px var(--tw-shadow-color); }
+.shadow, .shadow-md { --tw-shadow: 0 2px 10px rgba(0, 0, 0, .06); --tw-shadow-colored: 0 2px 10px var(--tw-shadow-color); }
+.shadow-lg { --tw-shadow: 0 8px 28px rgba(0, 0, 0, .10); --tw-shadow-colored: 0 8px 28px var(--tw-shadow-color); }
+.shadow-xl, .shadow-2xl { --tw-shadow: 0 18px 60px -12px rgba(0, 0, 0, .28); --tw-shadow-colored: 0 18px 60px -12px var(--tw-shadow-color); }
+
+/* sidebar: translucent, like macOS */
+#sidebar { background: rgba(255, 255, 255, .78); -webkit-backdrop-filter: saturate(180%) blur(24px); backdrop-filter: saturate(180%) blur(24px); }
+.dark #sidebar { background: rgba(28, 28, 30, .78); }
+#sidebar i.fa-solid { opacity: .92; }
+#categoriesListContainer i, #albumsListContainer i { filter: saturate(.7); }
+.set-sec { color: var(--mu); }
+.set-row .ic { background: var(--ln); color: var(--mu); }
+.set-row:hover { background: var(--ln); }
+::-webkit-scrollbar-thumb { background: rgba(120, 120, 128, .35); }
+::-webkit-scrollbar-thumb:hover { background: rgba(120, 120, 128, .55); }
+
+/* floating selection bar */
+#selBar { background: rgba(44, 44, 46, .88); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-color: rgba(255, 255, 255, .08); }
+
+/* ---- trash and rename windows ---- */
+[hidden] { display: none !important; }
+.tr-ov { z-index: 70; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.tr-box { width: 100%; max-width: 56rem; max-height: min(85vh, 46rem); display: flex; flex-direction: column; background: var(--sf); color: var(--tx); border-radius: 16px; border: 1px solid var(--ln); box-shadow: 0 24px 70px -12px rgba(0, 0, 0, .35); overflow: hidden; }
+.tr-small { max-width: 26rem; }
+.tr-head { display: flex; align-items: center; justify-content: space-between; padding: 1.1rem 1.25rem .6rem; }
+.tr-head h3 { font-size: 1.05rem; font-weight: 600; display: flex; gap: .6rem; align-items: center; }
+.tr-head h3 i { color: var(--mu); }
+.tr-x { width: 2rem; height: 2rem; border-radius: 50%; color: var(--mu); cursor: pointer; }
+.tr-x:hover { background: var(--ln); }
+.tr-note { padding: 0 1.25rem .8rem; font-size: .8rem; color: var(--mu); }
+.tr-body { flex: 1; overflow: auto; padding: .25rem 1.25rem 1rem; min-height: 12rem; }
+.tr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: .75rem; }
+.tr-card { position: relative; text-align: left; border-radius: 12px; padding: .4rem; cursor: pointer; background: transparent; border: 1px solid transparent; transition: background .15s; }
+.tr-card:hover { background: var(--ln); }
+.tr-card.on { background: rgba(0, 122, 255, .12); border-color: var(--ac); }
+.tr-thumb { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border-radius: 8px; background: var(--bg) center / cover no-repeat; color: var(--mu); font-size: 1.4rem; }
+.tr-thumb.has-img i { display: none; }
+.tr-check { position: absolute; top: .75rem; left: .75rem; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--ac); color: #fff; font-size: .65rem; display: none; align-items: center; justify-content: center; }
+.tr-card.on .tr-check { display: flex; }
+.tr-name, .tr-sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tr-name { font-size: .8rem; font-weight: 500; margin-top: .4rem; }
+.tr-sub { font-size: .7rem; color: var(--mu); }
+.tr-foot { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; padding: .8rem 1.25rem; border-top: 1px solid var(--ln); }
+.tr-foot:empty { display: none; }
+.tr-foot-l, .tr-foot-r { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.tr-count { font-size: .8rem; color: var(--mu); }
+.tr-link { font-size: .8rem; color: var(--ac); cursor: pointer; }
+.tr-btn { padding: .5rem 1rem; border-radius: 10px; font-size: .85rem; font-weight: 500; background: var(--ln); color: var(--tx); cursor: pointer; transition: filter .15s, opacity .15s; }
+.tr-btn:hover { filter: brightness(.94); }
+.tr-btn[disabled] { opacity: .4; pointer-events: none; }
+.tr-btn.primary { background: var(--ac); color: #fff; }
+.tr-btn.danger { background: var(--rd); color: #fff; }
+.tr-btn.danger.ghost { background: transparent; color: var(--rd); }
+.tr-empty { text-align: center; padding: 3rem 1rem; color: var(--mu); font-size: .9rem; }
+.tr-empty i { font-size: 2rem; margin-bottom: .75rem; display: block; opacity: .5; }
+.tr-empty h4 { color: var(--tx); font-weight: 600; font-size: 1rem; margin-bottom: .25rem; }
+.tr-warn { margin-top: .75rem; color: var(--rd); }
+.tr-form { padding: .5rem 1.25rem 1rem; }
+.tr-form input { width: 100%; padding: .6rem .8rem; border-radius: 10px; border: 1px solid var(--ln); background: var(--bg); color: var(--tx); font-size: .95rem; outline: none; }
+.tr-form input:focus { border-color: var(--ac); box-shadow: 0 0 0 3px rgba(0, 122, 255, .2); }
+.tr-err { min-height: 1.2rem; margin-top: .5rem; font-size: .78rem; color: var(--rd); }
+
+/* utility used by the selection bar (not in the compiled Tailwind build) */
+@media (min-width: 1280px) { .xl\:inline { display: inline; } }
