@@ -1,6 +1,7 @@
 # AvmaDrive launcher (Windows). The Desktop / Start-menu shortcut runs this file.
-# 1. asks GitHub (about 0.3 s) whether a newer version exists, 2. if so downloads it into %LOCALAPPDATA%\AvmaDrive\app,
-# 3. opens the app in its own Edge/Chrome window. Offline, or if anything fails, the installed copy simply opens.
+# The app opens at once. Then, in the background, this script asks GitHub whether a newer version exists, downloads it and
+# replaces the installed files; the open app notices (update-ready.js) and offers "Reload" / "Later".
+# Offline, or if anything fails, nothing changes. The very first run (no app yet) has to download before opening.
 param([switch]$NoLaunch, [switch]$Force)
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
@@ -54,6 +55,10 @@ function Update-App([string]$ref, [string]$stampValue) {
     try { Move-Item $new $app } catch { if (Test-Path $old) { Move-Item $old $app }; throw }
     Remove-Item $old -Recurse -Force -ErrorAction SilentlyContinue
     Set-Content -Path $stamp -Value $stampValue -Encoding ASCII
+    if ($stampValue) {
+      Set-Content -Path (Join-Path $app 'version.js') -Value "window.AVMA_BUILD = '$stampValue';" -Encoding ASCII
+      Set-Content -Path (Join-Path $app 'update-ready.js') -Value "window.AVMA_READY = '$stampValue';" -Encoding ASCII
+    }
     $l = Join-Path $src.FullName 'launcher.ps1'   # the launcher updates itself too (used from the next start)
     if (Test-Path $l) { Copy-Item $l (Join-Path $dir 'Launch.ps1') -Force -ErrorAction SilentlyContinue }
   } finally {
@@ -63,17 +68,25 @@ function Update-App([string]$ref, [string]$stampValue) {
 
 $browser = Find-Browser
 if ($browser) { Set-Content -Path (Join-Path $dir 'browser.txt') -Value $browser -Encoding UTF8 }
-$hasApp = Test-Path (Join-Path $app 'index.html')
+$indexFile = Join-Path $app 'index.html'
 $have = if (Test-Path $stamp) { (Get-Content $stamp -Raw).Trim() } else { '' }
-$latest = Get-LatestSha
 
-try {
-  if ($latest -and ($Force -or -not $hasApp -or $latest -ne $have)) { Update-App $latest $latest }
-  elseif (-not $latest -and ($Force -or -not $hasApp)) { Update-App 'refs/heads/main' '' }
-} catch {
-  if (-not (Test-Path (Join-Path $app 'index.html'))) { throw }   # no copy to fall back to
+# First run: nothing to open yet, so download first
+if ($Force -or -not (Test-Path $indexFile)) {
+  $first = Get-LatestSha
+  if ($first) { Update-App $first $first } else { Update-App 'refs/heads/main' '' }
+  $have = if (Test-Path $stamp) { (Get-Content $stamp -Raw).Trim() } else { '' }
+  if ($NoLaunch) { return }
 }
 
-if ($NoLaunch) { return }
-if (-not $browser) { throw 'Microsoft Edge or Google Chrome was not found.' }
-Start-Process $browser -ArgumentList ('--app=' + ([Uri](Join-Path $app 'index.html')).AbsoluteUri)
+# Open the app immediately
+if (-not $NoLaunch) {
+  if (-not $browser) { throw 'Microsoft Edge or Google Chrome was not found.' }
+  Start-Process $browser -ArgumentList ('--app=' + ([Uri]$indexFile).AbsoluteUri)
+}
+
+# Then check for a newer version in the background (the app shows "Reload / Later" when it is ready)
+try {
+  $latest = Get-LatestSha
+  if ($latest -and $latest -ne $have) { Update-App $latest $latest }
+} catch { }

@@ -140,3 +140,12 @@ header button, header input, #selBar button { border-radius: 14px; }
 /* onboarding guide: icon tile instead of screenshots */
 .guide-hero { height: 11rem; display: flex; align-items: center; justify-content: center; background: var(--ac-soft); }
 .guide-ic { width: 5.5rem; height: 5.5rem; border-radius: 26px; background: var(--ac); color: #fff; display: grid; place-items: center; box-shadow: var(--sh); }
+
+/* update banner (installed app) */
+.upd-banner { position: fixed; z-index: 90; right: 1.25rem; bottom: 1.25rem; max-width: 24rem; display: flex; flex-direction: column; gap: .75rem; padding: 1rem 1.1rem; border-radius: var(--r); background: var(--sf); color: var(--tx); border: 1px solid var(--ln); box-shadow: 0 14px 40px -8px rgba(0, 0, 0, .28); }
+.upd-txt b { display: block; font-size: 1rem; margin-bottom: .15rem; }
+.upd-txt span { font-size: .875rem; color: var(--mu); line-height: 1.4; }
+.upd-btns { display: flex; gap: .5rem; justify-content: flex-end; }
+.upd-btns button { min-height: 2.5rem; padding: 0 1rem; border-radius: 14px; font-weight: 600; cursor: pointer; border: 1px solid var(--ln); background: var(--sf2); color: var(--tx); }
+.upd-btns .upd-go { background: var(--ac); border-color: var(--ac); color: #fff; }
+.upd-btns .upd-go:hover { background: var(--ac-h); }

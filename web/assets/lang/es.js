@@ -595,5 +595,9 @@ window.LANG_ES = {
 "ცარიელი საქაღალდის შექმნა": "Crear carpeta vacía",
 "ფაილების გარეშე, მხოლოდ ბიბლიოთეკაში": "Sin archivos, solo en la biblioteca",
 "მოქმედებები": "Acciones",
-"სხვა ვარიანტები": "Más opciones"
+"სხვა ვარიანტები": "Más opciones",
+"ახალი ვერსია მზადაა": "Nueva versión lista",
+"განახლება უკვე ჩამოტვირთულია. გადატვირთვის შემდეგ ახალი ვერსია გაიხსნება.": "La actualización ya se descargó. Al recargar se abrirá la nueva versión.",
+"მოგვიანებით": "Más tarde",
+"გადატვირთვა": "Recargar"
 };
