@@ -11,7 +11,7 @@ PowerShell-ში გაუშვი:
 ```powershell
 irm https://raw.githubusercontent.com/amachitadze/avma-gallery/main/install.ps1 | iex
 ```
-ბრძანება აპს ამ კომპიუტერში ინახავს (`%LOCALAPPDATA%\AvmaDrive`), ქმნის Start მენიუსა და Desktop-ის ხატულებს და ხსნის მას ცალკე ფანჯარაში Edge-ით ან Chrome-ით. `.exe` არ ინსტალირდება, ამიტომ მუშაობს იქაც, სადაც Windows ხელმოუწერელ პროგრამებს ბლოკავს. განახლებისთვის ბრძანება ხელახლა გაუშვი. წასაშლელად: `%LOCALAPPDATA%\AvmaDrive\Uninstall.ps1`.
+ბრძანება აპს ამ კომპიუტერში ინახავს (`%LOCALAPPDATA%\AvmaDrive`), ქმნის Start მენიუსა და Desktop-ის ხატულებს და ხსნის მას ცალკე ფანჯარაში Edge-ით ან Chrome-ით. `.exe` არ ინსტალირდება, ამიტომ მუშაობს იქაც, სადაც Windows ხელმოუწერელ პროგრამებს ბლოკავს. განახლება ავტომატურია: აპი ყოველ გახსნაზე თავად ამოწმებს ახალ ვერსიას. წასაშლელად: `%LOCALAPPDATA%\AvmaDrive\Uninstall.ps1`.
 
 `AvmaDrive-Setup.exe` [Releases](https://github.com/amachitadze/avma-gallery/releases/latest)-ში ხელმოუწერელია და Smart App Control-ის მქონე კომპიუტერზე შეიძლება დაიბლოკოს.
 
@@ -83,8 +83,9 @@ AvmaDrive.bat           ლოკალური გაშვება Windows-�
 ## გამოქვეყნება (GitHub → Vercel)
 ატვირთე საქაღალდის **შიგთავსი** რეპოზიტორიის ძირში (`index.html` ძირში უნდა იყოს), Vercel-ში Framework Preset = Other, Build Command ცარიელი. ძველი ფაილები (`icon-192.png`, `icon-512.png` ძირში, ძველი `index.html`, `sw.js`) ჩაანაცვლე ან წაშალე.
 
-## განახლებისას
-`index.html`-ში `?v=11` და `sw.js`-ში `VER` გაზარდე, რომ ბრაუზერმა ახალი ფაილები აიღოს.
+## განახლებები (ავტომატურია)
+- **ვებ ვერსია:** `main`-ში ატვირთვის შემდეგ საიტი თავისით განახლდება. `web/sw.js` ყოველთვის ჯერ ქსელიდან იღებს ფაილებს და მხოლოდ ოფლაინში იყენებს შენახულ ასლს, ამიტომ ვერსიების ხელით გაზრდა (`?v=`) აღარ არის საჭირო.
+- **Windows-ის ინსტალაცია:** ხატულა უშვებს `launcher.ps1`-ს (ინახება როგორც `%LOCALAPPDATA%\AvmaDrive\Launch.ps1`). ის ყოველ გახსნაზე ამოწმებს GitHub-ზე ბოლო commit-ს და თუ ახალია, ჩამოტვირთავს და ცვლის ლოკალურ ასლს (ოფლაინში უბრალოდ ხსნის არსებულს).
 
 ## Tailwind-ის თავიდან აგება (მხოლოდ კლასების ცვლილებისას)
 `npm i tailwindcss@3.4.17`. config: `darkMode:'class'`, content: `index.html` და `assets/js/*.js`. შემდეგ `npx tailwindcss -i in.css -o assets/css/tailwind.css --minify` (`in.css`: `@tailwind base;@tailwind components;@tailwind utilities;`).
