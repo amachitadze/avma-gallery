@@ -28,7 +28,7 @@ irm https://raw.githubusercontent.com/amachitadze/avma-gallery/main/install.ps1 
 ## ვარიანტი 2. გაშვება შენს კომპიუტერზე (ლოკალურად, ინტერნეტის გარეშე)
 **Windows**
 1. GitHub-ზე დააჭირე **Code → Download ZIP** და ამოარქივე.
-2. საქაღალდეში ორჯერ დააჭირე **`AvmaDrive.bat`**-ს.
+2. `web` საქაღალდეში ორჯერ დააჭირე **`AvmaDrive.bat`**-ს.
 3. გაიხსნება `http://localhost:8765/` Chrome-ში ან Edge-ში. იქ გააგრძელე ისე, როგორც ვარიანტ 1-ში.
 4. გაჩერება: `AvmaDrive.bat stop`.
 
@@ -96,5 +96,9 @@ AvmaDrive.bat           ლოკალური გაშვება Windows-�
 `assets/lang/es.js` არის ლექსიკონი: ქართული ტექსტი → თარგმანი (`{}` არის ადგილი ცვლადისთვის). დააკოპირე ახალ ფაილად (მაგ. `en.js`), თარგმნე მნიშვნელობები, და `i18n.js`-ში დაამატე ენის კოდი, ხოლო `index.html`-ში `<option>` ენის არჩევისთვის.
 
 
-## ლენდინგ გვერდი
-`landing/` საქაღალდე დამოუკიდებელი გვერდია (HTML და ფონტები), რომელიც ნებისმიერ დომენზე შეგიძლია განათავსო. აპის მისამართი იცვლება `landing/index.html`-ში, ერთ ადგილას (`APP_URL`). საიტი აიგება `node scripts/build-site.js` ბრძანებით: მთავარი გვერდი არის `gallery.avma.ge`, ონლაინ აპი `gallery.avma.ge/web`
+## საქაღალდეების სტრუქტურა
+- `index.html`, `fonts/`: ლენდინგ გვერდი (დომენის მთავარი გვერდი, `gallery.avma.ge`)
+- `web/`: თვითონ აპი (ონლაინ ვერსია `gallery.avma.ge/web/`)
+- `install.ps1`: Windows-ის ინსტალერი, `electron/`: დესკტოპის ჭურვი
+
+GitHub Pages პირდაპირ main-იდან (root) მუშაობს, ცალკე აგება არ სჭირდება. დომენისთვის `CNAME` ფაილი უკვე არის.

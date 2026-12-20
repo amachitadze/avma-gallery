@@ -17,10 +17,24 @@
   "build": {
     "appId": "com.amachitadze.avmadrive",
     "productName": "AvmaDrive",
-    "directories": { "output": "dist", "buildResources": "build" },
-    "files": ["electron/**", "index.html", "sw.js", "manifest.webmanifest", "assets/**", "package.json"],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "web/**",
+      "package.json"
+    ],
     "win": {
-      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
       "icon": "build/icon.png",
       "artifactName": "AvmaDrive-Setup.${ext}"
     },

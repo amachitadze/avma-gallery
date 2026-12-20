@@ -1,4 +1,0 @@
-{
-  "buildCommand": "node scripts/build-site.js",
-  "outputDirectory": "_site"
-}

@@ -4,7 +4,7 @@ const { app, BrowserWindow, protocol, net, session, shell, Menu } = require('ele
 const path = require('path');
 const { pathToFileURL } = require('url');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.resolve(__dirname, '..', 'web');
 const ORIGIN = 'app://avma';
 
 protocol.registerSchemesAsPrivileged([

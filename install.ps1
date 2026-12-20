@@ -34,13 +34,13 @@ try {
   Write-Host 'Downloading the app...'
   Invoke-WebRequest $zipUrl -OutFile $zip -UseBasicParsing
   Expand-Archive $zip -DestinationPath $tmp -Force
-  $src = Get-ChildItem $tmp -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'index.html') } | Select-Object -First 1
+  $src = Get-ChildItem $tmp -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'web\index.html') } | Select-Object -First 1
   if (-not $src) { throw 'The downloaded package does not contain the app.' }
   $new = Join-Path $dir 'app.new'
   if (Test-Path $new) { Remove-Item $new -Recurse -Force }
   New-Item -ItemType Directory -Force -Path $new | Out-Null
   foreach ($item in 'index.html','manifest.webmanifest','sw.js','assets') {
-    $p = Join-Path $src.FullName $item
+    $p = Join-Path (Join-Path $src.FullName 'web') $item
     if (Test-Path $p) { Copy-Item $p -Destination $new -Recurse -Force }
   }
   if (Test-Path $app) { Remove-Item $app -Recurse -Force }
