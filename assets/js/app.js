@@ -1344,8 +1344,7 @@ const defaultCategories = [
                         <div class="relative h-32 sm:h-40 overflow-hidden bg-slate-100 dark:bg-slate-800">
                             <img src="${imgUrl}" alt="${folder.name}" data-fb="${fallbackImg}" onerror="this.onerror=null;this.src=this.dataset.fb" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                             <div class="absolute top-2 right-2 flex items-center space-x-1 bg-slate-900/80 backdrop-blur-md p-1 rounded-xl shadow" onclick="event.stopPropagation()">
-                                ${folder.rootId && !folder.parentId ? `<button onclick="refreshFolder('${folder.id}')" class="p-1.5 text-white/80 hover:text-white transition cursor-pointer" title="განახლება დისკიდან"><i class="fa-solid fa-rotate text-xs"></i></button>` : ''}<button onclick="openModalForSub('${folder.id}')" class="p-1.5 text-white/80 hover:text-white transition cursor-pointer" title="ქვესაქაღალდე"><i class="fa-solid fa-folder-plus text-xs"></i></button>
-                                <button onclick="editFolder('${folder.id}')" class="p-1.5 text-white/80 hover:text-white transition cursor-pointer" title="რედაქტირება"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
+                                <button type="button" onclick="cardMenu(this,'${folder.id}',${folder.rootId && !folder.parentId ? 'true' : 'false'})" class="w-8 h-8 flex items-center justify-center hover:text-white transition cursor-pointer" style="color:#fff" aria-label="მოქმედებები" title="მოქმედებები"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="13" cy="8" r="1.4"/></svg></button>
                             </div>
                         </div>
                         <div class="p-3.5 flex-1 flex flex-col justify-between">
@@ -1443,8 +1442,7 @@ const defaultCategories = [
                             <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-60"></div>
                             
                             <div class="absolute top-2 right-2 flex items-center space-x-1 bg-slate-900/80 backdrop-blur-md p-1 rounded-xl shadow" onclick="event.stopPropagation()">
-                                ${folder.rootId && !folder.parentId ? `<button onclick="refreshFolder('${folder.id}')" class="p-1.5 text-white/80 hover:text-white transition cursor-pointer" title="განახლება დისკიდან"><i class="fa-solid fa-rotate text-xs"></i></button>` : ''}<button onclick="openModalForSub('${folder.id}')" class="p-1.5 text-white/80 hover:text-white transition cursor-pointer" title="ქვესაქაღალდე"><i class="fa-solid fa-folder-plus text-xs"></i></button>
-                                <button onclick="editFolder('${folder.id}')" class="p-1.5 text-white/80 hover:text-white transition cursor-pointer" title="რედაქტირება"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
+                                <button type="button" onclick="cardMenu(this,'${folder.id}',${folder.rootId && !folder.parentId ? 'true' : 'false'})" class="w-8 h-8 flex items-center justify-center hover:text-white transition cursor-pointer" style="color:#fff" aria-label="მოქმედებები" title="მოქმედებები"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="13" cy="8" r="1.4"/></svg></button>
                             </div>
 
                             <div class="absolute bottom-2 left-2 flex items-center space-x-1.5">
@@ -1495,8 +1493,7 @@ const defaultCategories = [
                                 <span class="hidden sm:inline">გახსნა</span>
                             </button>
                             <div class="flex items-center border-l border-slate-200 dark:border-slate-800 pl-1 sm:pl-2">
-                                ${folder.rootId && !folder.parentId ? `<button onclick="refreshFolder('${folder.id}')" class="p-2 text-slate-400 hover:text-indigo-600 transition cursor-pointer" title="განახლება დისკიდან"><i class="fa-solid fa-rotate text-xs"></i></button>` : ''}<button onclick="openModalForSub('${folder.id}')" class="p-2 text-slate-400 hover:text-indigo-600 transition cursor-pointer" title="ქვესაქაღალდე"><i class="fa-solid fa-folder-plus text-xs"></i></button>
-                                <button onclick="editFolder('${folder.id}')" class="p-2 text-slate-400 hover:text-indigo-600 transition cursor-pointer" title="რედაქტირება"><i class="fa-solid fa-pen-to-square text-xs"></i></button>
+                                <button type="button" onclick="cardMenu(this,'${folder.id}',${folder.rootId && !folder.parentId ? 'true' : 'false'})" class="w-8 h-8 flex items-center justify-center hover:text-indigo-600 transition cursor-pointer" style="color:#8e8e93" aria-label="მოქმედებები" title="მოქმედებები"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="13" cy="8" r="1.4"/></svg></button>
                             </div>
                         </div>
                     `;

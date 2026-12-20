@@ -91,3 +91,14 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 #backupInd::after { content: ''; position: absolute; inset: -9px; }
 .sb-hide button.text-indigo-600 { min-height: 32px; padding: 0 .5rem; display: inline-flex; align-items: center; }
 #foldersContainer button { min-width: 32px; min-height: 32px; }
+
+/* small menus */
+.tr-menu { position: absolute; z-index: 75; min-width: 14rem; padding: .35rem; border-radius: 12px; background: var(--sf); color: var(--tx); border: 1px solid var(--ln); box-shadow: 0 14px 40px -8px rgba(0, 0, 0, .28); }
+.tr-menu.hidden { display: none; }
+.tr-menu button { display: flex; align-items: flex-start; gap: .65rem; width: 100%; text-align: left; padding: .55rem .7rem; border-radius: 8px; font-size: .85rem; cursor: pointer; color: inherit; }
+.tr-menu button i { color: var(--mu); width: 1rem; text-align: center; margin-top: .15rem; }
+.tr-menu button:hover, .tr-menu button:focus-visible { background: var(--ln); }
+.tr-menu small { display: block; font-size: .72rem; color: var(--mu); margin-top: .1rem; }
+
+.add-main { height: 2.25rem; min-width: 2.25rem; padding: 0 .85rem 0 1rem; }
+@media (max-width: 639px) { .add-main { padding: 0; width: 2.25rem; } }

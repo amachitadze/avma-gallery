@@ -591,5 +591,9 @@ window.LANG_ES = {
 "შეამოწმე მართლწერა ან სცადე სხვა სიტყვა.": "Revisa la ortografía o prueba otra palabra.",
 "ამ საქაღალდეში ფაილები არ არის": "No hay archivos en esta carpeta",
 "დაამატე ფაილები საქაღალდეში დისკზე და დააჭირე „განახლება დისკიდან“.": "Añade archivos a la carpeta en el disco y pulsa «Actualizar desde el disco».",
-"საქაღალდის ან ტეგის ძიება": "Buscar carpeta o etiqueta"
+"საქაღალდის ან ტეგის ძიება": "Buscar carpeta o etiqueta",
+"ცარიელი საქაღალდის შექმნა": "Crear carpeta vacía",
+"ფაილების გარეშე, მხოლოდ ბიბლიოთეკაში": "Sin archivos, solo en la biblioteca",
+"მოქმედებები": "Acciones",
+"სხვა ვარიანტები": "Más opciones"
 };

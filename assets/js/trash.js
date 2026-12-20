@@ -657,6 +657,48 @@
         });
     })();
 
+    /* ---------- small floating menus ---------- */
+    let openMenuEl = null;
+    function closeMenu() { if (openMenuEl) { openMenuEl.remove(); openMenuEl = null; } }
+    function floatMenu(anchor, items) {
+        closeMenu();
+        const m = document.createElement('div');
+        m.className = 'tr-menu'; m.setAttribute('role', 'menu');
+        items.forEach((it) => {
+            const b = document.createElement('button');
+            b.type = 'button'; b.setAttribute('role', 'menuitem');
+            b.innerHTML = '<i class="fa-solid ' + it.icon + '"></i><span>' + esc(it.label) + '</span>';
+            b.onclick = (e) => { e.stopPropagation(); closeMenu(); it.run(); };
+            m.appendChild(b);
+        });
+        document.body.appendChild(m);
+        const r = anchor.getBoundingClientRect();
+        const w = m.offsetWidth, h = m.offsetHeight;
+        m.style.position = 'fixed';
+        m.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + 'px';
+        m.style.top = (r.bottom + 6 + h > innerHeight ? Math.max(8, r.top - h - 6) : r.bottom + 6) + 'px';
+        openMenuEl = m;
+        const first = m.querySelector('button'); if (first) first.focus();
+    }
+    document.addEventListener('click', (e) => { if (openMenuEl && !openMenuEl.contains(e.target)) closeMenu(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openMenuEl) { e.stopPropagation(); closeMenu(); } }, true);
+    window.cardMenu = function (btn, id, isRoot) {
+        const items = [];
+        if (isRoot) items.push({ icon: 'fa-rotate', label: 'განახლება დისკიდან', run: () => refreshFolder(id) });
+        items.push({ icon: 'fa-folder-plus', label: 'ქვესაქაღალდის დამატება', run: () => openModalForSub(id) });
+        items.push({ icon: 'fa-pen-to-square', label: 'რედაქტირება', run: () => editFolder(id) });
+        floatMenu(btn, items);
+    };
+    // header "add" dropdown
+    window.closeAddMenu = function () { const m = document.getElementById('addMenu'); if (m) m.classList.add('hidden'); };
+    (function () {
+        const btn = document.getElementById('addMenuBtn');
+        if (!btn) return;
+        btn.addEventListener('click', (e) => { e.stopPropagation(); closeMenu(); document.getElementById('addMenu').classList.toggle('hidden'); });
+        document.addEventListener('click', (e) => { if (!e.target.closest('#addMenu')) window.closeAddMenu(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') window.closeAddMenu(); }, true);
+    })();
+
     window.moveSelected = moveSelected;
     window.moveCurrent = moveCurrent;
     window.trashSelected = trashSelected;
